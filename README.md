@@ -2,6 +2,8 @@
 
 One script to rebuild and theme a terminal: toolchain, shells, tmux, prompt and Claude Code — all switched together with one command.
 
+![glowup in Rosé Pine: tmux bar with Claude activity badges, starship prompt and the Claude Code status line](docs/hero.svg)
+
 ```bash
 ./glowup.sh                     # pick a theme and install (first run)
 glowup theme [name|random]      # switch theme everywhere
@@ -10,7 +12,22 @@ glowup doctor                   # check setup
 glowup uninstall                # remove glowup's changes (backups kept)
 ```
 
-**Themes:** catppuccin-mocha · catppuccin-latte · tokyo-night · dracula · gruvbox · nord · rose-pine · kanagawa · synthwave
+## Claude Code
+
+- **Custom theme** per palette (~70 colour tokens: prompt, diffs, shimmer, subagents, ultrathink rainbow) — `/theme` lists them all
+- **Status line v3** — model · folder (links to the repo) · branch with staged/modified/untracked and ahead/behind · PR link and review state · worktree, agent, output style, vim mode · session name and prompt-cache countdown on the right · heat-gradient context bar with token count · cost, lines changed, session time · 5h/7d usage limits with reset countdown · effort. Adapts to narrow terminals.
+- **Live activity in tmux tabs** via Claude Code hooks: `✻` working · `◆` needs you · `✓` done
+- glowup tips in the spinner, extra spinner verbs; tmux `prefix a` / `prefix A` open Claude in a split / window
+
+## Themes
+
+16 palettes, switched everywhere at once with `glowup theme <name>` (or `prefix T` in tmux):
+
+catppuccin-mocha · catppuccin-latte · tokyo-night · dracula · gruvbox · nord · rose-pine · rose-pine-dawn · kanagawa · synthwave · everforest · one-dark · solarized-dark · ayu-mirage · github-dark · monokai-pro
+
+![all glowup themes](docs/themes.svg)
+
+## What it covers
 
 **What it themes:** Claude Code (custom theme, 2-row status line, tips, spinner verbs) · tmux · bash · fish · starship · git/delta · lazygit · btop · fzf · eza · bat · Windows Terminal (on WSL)
 
@@ -28,3 +45,5 @@ glowup uninstall                # remove glowup's changes (backups kept)
 Install options: `--theme NAME`, `--tools=core,dev`, `--minimal`, `--plain` (no Nerd Font icons), `-y`, and `--no-{tools,tmux,bash,fish,claude,git,apps,wt}`.
 
 Safe to re-run: every file it touches is backed up to `~/.config/glowup/backups/`, and it only edits its own `# >>> glowup >>>` blocks. Icons need a Nerd Font (`glowup font`).
+
+Screenshots are rendered from the real `glowup preview` output: `python3 tools/ansi2svg.py [theme]`.

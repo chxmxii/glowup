@@ -19,8 +19,8 @@
 
 set -u
 
-VERSION="2.0.0"
-THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine kanagawa synthwave"
+VERSION="2.1.0"
+THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
 
@@ -33,6 +33,7 @@ BIN="$HOME/.local/bin"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 CLAUDE_SETTINGS="$CLAUDE_DIR/settings.json"
 STATUSLINE="$CLAUDE_DIR/statusline-glowup.sh"
+CLAUDE_HOOK="$CLAUDE_DIR/glowup-hook.sh"
 FISH_DIR="$CFG/fish"
 STARSHIP_TOML="$CFG/starship.toml"
 BASHRC="$HOME/.bashrc"
@@ -125,12 +126,12 @@ load_theme() {
     BG='#1e1e2e' SURFACE='#313244' SURFACE2='#45475a' FG='#cdd6f4' MUTED='#7f849c'
     ACCENT='#cba6f7' ACCENT2='#f5c2e7' RED='#f38ba8' GREEN='#a6e3a1' YELLOW='#f9e2af'
     BLUE='#89b4fa' MAGENTA='#f5c2e7' CYAN='#94e2d5' ORANGE='#fab387'
-    DIFF_ADD='#26382b' DIFF_DEL='#45252e' BAT='TwoDark' ;;
+    DIFF_ADD='#26382b' DIFF_DEL='#45252e' BAT='Catppuccin Mocha' ;;
   catppuccin-latte) LABEL="Catppuccin Latte"; MODE=light
     BG='#eff1f5' SURFACE='#e6e9ef' SURFACE2='#ccd0da' FG='#4c4f69' MUTED='#8c8fa1'
     ACCENT='#8839ef' ACCENT2='#ea76cb' RED='#d20f39' GREEN='#40a02b' YELLOW='#df8e1d'
     BLUE='#1e66f5' MAGENTA='#ea76cb' CYAN='#179299' ORANGE='#fe640b'
-    DIFF_ADD='#d5f0d0' DIFF_DEL='#f7d3da' BAT='OneHalfLight' ;;
+    DIFF_ADD='#d5f0d0' DIFF_DEL='#f7d3da' BAT='Catppuccin Latte' ;;
   tokyo-night) LABEL="Tokyo Night"; MODE=dark
     BG='#1a1b26' SURFACE='#24283b' SURFACE2='#414868' FG='#c0caf5' MUTED='#565f89'
     ACCENT='#7aa2f7' ACCENT2='#bb9af7' RED='#f7768e' GREEN='#9ece6a' YELLOW='#e0af68'
@@ -166,6 +167,41 @@ load_theme() {
     ACCENT='#ff7edb' ACCENT2='#36f9f6' RED='#fe4450' GREEN='#72f1b8' YELLOW='#fede5d'
     BLUE='#03edf9' MAGENTA='#ff7edb' CYAN='#36f9f6' ORANGE='#f97e72'
     DIFF_ADD='#1f3d33' DIFF_DEL='#4a1f2c' BAT='Monokai Extended' ;;
+  rose-pine-dawn) LABEL="Rosé Pine Dawn"; MODE=light
+    BG='#faf4ed' SURFACE='#f2e9e1' SURFACE2='#dfdad9' FG='#575279' MUTED='#9893a5'
+    ACCENT='#d7827e' ACCENT2='#907aa9' RED='#b4637a' GREEN='#56949f' YELLOW='#ea9d34'
+    BLUE='#286983' MAGENTA='#907aa9' CYAN='#56949f' ORANGE='#ea9d34'
+    DIFF_ADD='#dcece9' DIFF_DEL='#f3dbe0' BAT='OneHalfLight' ;;
+  everforest) LABEL="Everforest"; MODE=dark
+    BG='#2d353b' SURFACE='#343f44' SURFACE2='#475258' FG='#d3c6aa' MUTED='#859289'
+    ACCENT='#a7c080' ACCENT2='#83c092' RED='#e67e80' GREEN='#a7c080' YELLOW='#dbbc7f'
+    BLUE='#7fbbb3' MAGENTA='#d699b6' CYAN='#83c092' ORANGE='#e69875'
+    DIFF_ADD='#3c4841' DIFF_DEL='#4c3743' BAT='gruvbox-dark' ;;
+  one-dark) LABEL="One Dark"; MODE=dark
+    BG='#282c34' SURFACE='#2f343f' SURFACE2='#3e4451' FG='#abb2bf' MUTED='#5c6370'
+    ACCENT='#61afef' ACCENT2='#c678dd' RED='#e06c75' GREEN='#98c379' YELLOW='#e5c07b'
+    BLUE='#61afef' MAGENTA='#c678dd' CYAN='#56b6c2' ORANGE='#d19a66'
+    DIFF_ADD='#2b3a2f' DIFF_DEL='#3f2a2e' BAT='OneHalfDark' ;;
+  solarized-dark) LABEL="Solarized Dark"; MODE=dark
+    BG='#002b36' SURFACE='#073642' SURFACE2='#0e4a59' FG='#93a1a1' MUTED='#657b83'
+    ACCENT='#268bd2' ACCENT2='#2aa198' RED='#dc322f' GREEN='#859900' YELLOW='#b58900'
+    BLUE='#268bd2' MAGENTA='#d33682' CYAN='#2aa198' ORANGE='#cb4b16'
+    DIFF_ADD='#0b3b2e' DIFF_DEL='#3b1f2a' BAT='Solarized (dark)' ;;
+  ayu-mirage) LABEL="Ayu Mirage"; MODE=dark
+    BG='#1f2430' SURFACE='#242936' SURFACE2='#343b4c' FG='#cccac2' MUTED='#707a8c'
+    ACCENT='#ffcc66' ACCENT2='#f28779' RED='#f28779' GREEN='#d5ff80' YELLOW='#ffcc66'
+    BLUE='#73d0ff' MAGENTA='#dfbfff' CYAN='#95e6cb' ORANGE='#ffad66'
+    DIFF_ADD='#2c3a2e' DIFF_DEL='#3f2a2e' BAT='TwoDark' ;;
+  github-dark) LABEL="GitHub Dark"; MODE=dark
+    BG='#0d1117' SURFACE='#161b22' SURFACE2='#30363d' FG='#e6edf3' MUTED='#7d8590'
+    ACCENT='#58a6ff' ACCENT2='#bc8cff' RED='#ff7b72' GREEN='#3fb950' YELLOW='#d29922'
+    BLUE='#58a6ff' MAGENTA='#bc8cff' CYAN='#39c5cf' ORANGE='#ffa657'
+    DIFF_ADD='#12261e' DIFF_DEL='#25171c' BAT='Visual Studio Dark+' ;;
+  monokai-pro) LABEL="Monokai Pro"; MODE=dark
+    BG='#2d2a2e' SURFACE='#363337' SURFACE2='#4a474b' FG='#fcfcfa' MUTED='#727072'
+    ACCENT='#ffd866' ACCENT2='#ff6188' RED='#ff6188' GREEN='#a9dc76' YELLOW='#ffd866'
+    BLUE='#78dce8' MAGENTA='#ab9df2' CYAN='#78dce8' ORANGE='#fc9867'
+    DIFF_ADD='#3a4232' DIFF_DEL='#4a2d36' BAT='Monokai Extended' ;;
   *) return 1 ;;
   esac
   # derived shades used by Claude Code, delta, btop and Windows Terminal
@@ -191,8 +227,9 @@ preview() {
   done
   printf '\n\n  %stmux%s\n  ' "$(fgc "$MUTED")" "$R"
   printf '%s%s%s %s main %s%s%s' "$(bgc "$BG")" "$(fgc "$ACCENT")" "$RL" "$(bgc "$ACCENT")$(fgc "$BG")$B$I_TERM" "$R$(bgc "$BG")$(fgc "$ACCENT")" "$RR" "$R"
-  printf '%s  1 bash  %s%s%s 2 claude ✻ %s%s%s       %s%s %s %s 16:55 %s\n' \
-    "$(bgc "$BG")$(fgc "$MUTED")" "$(bgc "$BG")$(fgc "$ACCENT2")$RL$(bgc "$ACCENT2")$(fgc "$BG")" "" "$B" "$R$(bgc "$BG")$(fgc "$ACCENT2")" "$RR" "$R" \
+  printf '%s  1 bash  3 api %s◆%s  4 docs %s✓%s %s%s%s 2 claude ✻ %s%s%s     %s%s %s %s 16:55 %s\n' \
+    "$(bgc "$BG")$(fgc "$MUTED")" "$(fgc "$YELLOW")$B" "$R$(bgc "$BG")$(fgc "$MUTED")" "$(fgc "$GREEN")" "$R$(bgc "$BG")$(fgc "$MUTED")" \
+    "$(bgc "$BG")$(fgc "$ACCENT2")$RL$(bgc "$ACCENT2")$(fgc "$BG")" "" "$B" "$R$(bgc "$BG")$(fgc "$ACCENT2")" "$RR" "$R" \
     "$(bgc "$BG")$(fgc "$SURFACE")$RL$(bgc "$SURFACE")$(fgc "$FG")" "$I_CAL" "Tue 08 Dec" "$I_CLOCK" "$R"
   printf '\n  %sstarship prompt%s\n  ' "$(fgc "$MUTED")" "$R"
   printf '%s%s%s%s %s you %s%s ~/code/app %s%s %s main %s%s\n' \
@@ -201,12 +238,19 @@ preview() {
     "$R$(bgc "$SURFACE2")$(fgc "$ACCENT2")$RR$(fgc "$FG")" "" "$I_GIT" "$R$(fgc "$SURFACE2")$RR" "$R"
   printf '  %s❯%s %sgit%s %scommit%s %s"ship it"%s\n' "$(fgc "$GREEN")$B" "$R" "$(fgc "$BLUE")" "$R" "$(fgc "$FG")" "$R" "$(fgc "$GREEN")" "$R"
   printf '\n  %sclaude code status line%s\n  ' "$(fgc "$MUTED")" "$R"
-  printf '%s%s ✻ Opus %s%s%s%s %s code/app %s%s %s main* ↑2 %s%s%s  %s◆ high%s\n  ' \
-    "$(bgc "$ACCENT")$(fgc "$BG")" "$B" "$R" "$(fgc "$ACCENT")$(bgc "$SURFACE")" "$RR" "$(fgc "$FG")" "$I_DIR" \
-    "$R$(fgc "$SURFACE")$(bgc "$SURFACE2")$RR" "$(fgc "$ACCENT2")" "$I_GIT" "$R$(fgc "$SURFACE2")" "$RR" "$R" "$(fgc "$MAGENTA")" "$R"
-  printf '%s▰▰▰▰%s▱▱▱▱▱▱▱▱%s %s32%% · 64k/200k%s  %s$0.42%s  %s+128%s %s-12%s  %s 23m%s  %s5h%s %s23%%%s %s↻ 2h10m%s\n\n' \
-    "$(fgc "$GREEN")" "$(fgc "$SURFACE2")" "$R" "$(fgc "$FG")" "$R" "$(fgc "$YELLOW")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$RED")" "$R" \
-    "$(fgc "$MUTED")$I_CLOCK" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R"
+  printf '%s%s%s%s ✻ Opus %s%s%s%s %s code/app %s%s %s main %s+2 %s~1 %s↑3 %s%s%s  %s%s #7 approved%s\n  ' \
+    "$(fgc "$ACCENT")" "$RL" "$(bgc "$ACCENT")$(fgc "$BG")" "$B" "$R" "$(fgc "$ACCENT")$(bgc "$SURFACE")" "$RR" "$(fgc "$FG")" "$I_DIR" \
+    "$R$(fgc "$SURFACE")$(bgc "$SURFACE2")$RR" "$(fgc "$ACCENT2")" "$I_GIT" "$(fgc "$GREEN")" "$(fgc "$YELLOW")" "$(fgc "$CYAN")" "$R$(fgc "$SURFACE2")" "$RR" "$R" "$(fgc "$GREEN")" "" "$R"
+  local i h c bar=""
+  for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13; do
+    if [ $i -lt 9 ]; then h=$(( i * 100 / 13 ))
+      if [ $h -le 50 ]; then c=$(mix "$YELLOW" "$GREEN" $((h * 2))); else c=$(mix "$RED" "$YELLOW" $(((h - 50) * 2))); fi
+      bar="$bar$(fgc "$c")━"
+    else bar="$bar$(fgc "$SURFACE2")━"; fi
+  done
+  printf '%s%s %s%s64%%%s %s128k/200k%s  %s│%s  %s$1.84%s  %s+342%s %s-27%s  %s%s 52m%s  %s│%s  %s5h%s %s23%%%s %s↻ 2h10m%s  %s◆ high%s\n\n' \
+    "$bar" "$R" "$(fgc "$YELLOW")" "$B" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$YELLOW")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$RED")" "$R" \
+    "$(fgc "$MUTED")" "$I_CLOCK" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$MAGENTA")" "$R"
 }
 
 pick_theme() { # prints chosen theme on stdout
@@ -611,8 +655,8 @@ set -g status-left-length 40
 set -g status-right-length 120
 set -g status-left "#[fg=$PFX,bg=$BG]$RL#[fg=$BG,bg=$PFX,bold]$I_TERM #S #[fg=$PFX,bg=$BG,nobold]$RR "
 set -g window-status-separator ""
-setw -g window-status-format "#[fg=$MUTED,bg=$BG] #I #W#{?#{==:#{pane_current_command},claude}, ✻,}#{?window_bell_flag, #[fg=$YELLOW]●,} "
-setw -g window-status-current-format "#[fg=$ACCENT2,bg=$BG]$RL#[fg=$BG,bg=$ACCENT2,bold]#I #W#{?#{==:#{pane_current_command},claude}, ✻,}#{?window_zoomed_flag, $I_ZOOM,}#[fg=$ACCENT2,bg=$BG,nobold]$RR"
+setw -g window-status-format "#[fg=$MUTED,bg=$BG] #I #W#{?#{==:#{@claude},working}, #[fg=$ACCENT2]✻,#{?#{==:#{@claude},waiting}, #[fg=$YELLOW#,bold]◆,#{?#{==:#{@claude},done}, #[fg=$GREEN]✓,#{?#{==:#{pane_current_command},claude}, ✻,}}}}#{?window_bell_flag, #[fg=$YELLOW]●,} "
+setw -g window-status-current-format "#[fg=$ACCENT2,bg=$BG]$RL#[fg=$BG,bg=$ACCENT2,bold]#I #W#{?#{==:#{@claude},working}, ✻,#{?#{==:#{@claude},waiting}, ◆,#{?#{==:#{@claude},done}, ✓,#{?#{==:#{pane_current_command},claude}, ✻,}}}}#{?window_zoomed_flag, $I_ZOOM,}#[fg=$ACCENT2,bg=$BG,nobold]$RR"
 set -g status-right "#[fg=$SURFACE,bg=$BG]$RL#[fg=$FG,bg=$SURFACE]$I_CAL %a %d %b #[fg=$ACCENT2]│#[fg=$FG] $I_CLOCK %H:%M #[fg=$ACCENT,bg=$SURFACE]$RL#[fg=$BG,bg=$ACCENT,bold]$I_HOST #h #[fg=$ACCENT,bg=$BG,nobold]$RR"
 set -g pane-border-style "fg=$SURFACE2"
 set -g pane-active-border-style "fg=$ACCENT"
@@ -1385,9 +1429,9 @@ write_statusline() {
   mkdir -p "$CLAUDE_DIR"
   cat > "$STATUSLINE" <<'EOF'
 #!/usr/bin/env bash
-# glowup status line for Claude Code — two rows, colours follow `glowup theme`
-#   row 1:  ✻ model ⟩  dir ⟩  branch* ↑↓ ⟩ worktree · PR · agent · style · vim
-#   row 2:  context bar · tokens · cost · lines · time · 5h/7d limits · effort
+# glowup status line for Claude Code (v3) — colours follow `glowup theme`
+#   row 1: ✻ model ⟩  dir ⟩  branch +staged ~mod ?new ↑↓ ⟩ worktree · PR · agent · style · vim      session · cache
+#   row 2: heat-bar ctx% tokens │ $cost +/- lines  time │ 5h % ↻ reset · 7d % · ◆ effort
 input=$(cat)
 PAL="${XDG_CONFIG_HOME:-$HOME/.config}/glowup/palette.env"
 BG='#1e1e2e' SURFACE='#313244' SURFACE2='#45475a' FG='#cdd6f4' MUTED='#7f849c' ACCENT='#cba6f7' ACCENT2='#f5c2e7'
@@ -1397,16 +1441,21 @@ RED='#f38ba8' GREEN='#a6e3a1' YELLOW='#f9e2af' BLUE='#89b4fa' MAGENTA='#f5c2e7' 
 rgb() { local h=${1#\#}; printf '%d;%d;%d' "0x${h:0:2}" "0x${h:2:2}" "0x${h:4:2}"; }
 fg() { printf '\033[38;2;%sm' "$(rgb "$1")"; }
 bg() { printf '\033[48;2;%sm' "$(rgb "$1")"; }
+mix() { local a=${1#\#} b=${2#\#} p=$3 i x y o=""; for i in 0 2 4; do x=$((16#${a:$i:2})); y=$((16#${b:$i:2})); o="$o$(printf '%02x' $(( (x*p + y*(100-p)) / 100 )))"; done; printf '#%s' "$o"; }
+link() { [ -n "$1" ] && printf '\033]8;;%s\033\\%s\033]8;;\033\\' "$1" "$2" || printf '%s' "$2"; }   # OSC 8 hyperlink
+vislen() { printf '%s' "$1" | sed -e $'s/\033\\]8;;[^\033]*\033\\\\//g' -e $'s/\033\\[[0-9;]*m//g' | wc -m; }
 R=$'\033[0m'; B=$'\033[1m'
 if [ "$ICONS" = nerd ]; then
-  SEP=$(printf '\356\202\264'); IDIR=$(printf '\357\204\225 '); IGIT=$(printf '\356\202\240 '); ICLK=$(printf '\357\200\227 ')
-  ITREE=$(printf '\357\206\273 '); IPR=$(printf '\357\220\207 '); IBOT=$(printf '\363\260\232\251 '); ICTX=$(printf '\357\213\233 ')
-else SEP=""; IDIR=""; IGIT="git:"; ICLK=""; ITREE="wt:"; IPR="PR"; IBOT=""; ICTX=""; fi
+  SEP=$(printf '\356\202\264'); CAP=$(printf '\356\202\266'); IDIR=$(printf '\357\204\225 '); IGIT=$(printf '\356\202\240 ')
+  ICLK=$(printf '\357\200\227 '); ITREE=$(printf '\357\206\273 '); IPR=$(printf '\357\220\207 '); IBOT=$(printf '\363\260\232\251 ')
+  ICTX=$(printf '\357\213\233 '); ICACHE=$(printf '\363\260\203\250 ')
+else SEP=""; CAP=""; IDIR=""; IGIT="git:"; ICLK=""; ITREE="wt:"; IPR="PR"; IBOT=""; ICTX=""; ICACHE="cache "; fi
 
 if ! command -v jq >/dev/null 2>&1; then printf '✻ glowup: install jq for the full status line'; exit 0; fi
 eval "$(printf '%s' "$input" | jq -r '{
   MODEL:   (.model.display_name // "Claude"),
   DIR:     (.workspace.current_dir // .cwd // "."),
+  SNAME:   (.session_name // ""),
   PCT:     (.context_window.used_percentage // 0),
   CTXMAX:  (.context_window.context_window_size // 0),
   TOK:     ((.context_window.current_usage // {}) | ((.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0))),
@@ -1419,62 +1468,96 @@ eval "$(printf '%s' "$input" | jq -r '{
   VIM:     (.vim.mode // ""),
   AGENT:   (.agent.name // ""),
   WTREE:   (.worktree.name // ""),
+  REPO:    (if .workspace.repo.name then "https://\(.workspace.repo.host // "github.com")/\(.workspace.repo.owner)/\(.workspace.repo.name)" else "" end),
   PRN:     (.pr.number // ""),
   PRS:     (.pr.review_state // ""),
+  PRURL:   (.pr.url // ""),
   FAST:    (.fast_mode // false),
+  CWARM:   (.prompt_cache.warm // ""),
+  CSEEN:   (.prompt_cache.caching_observed // false),
+  CEXP:    (.prompt_cache.expires_at // ""),
   H5:      (.rate_limits.five_hour.used_percentage // ""),
   H5R:     (.rate_limits.five_hour.resets_at // ""),
-  D7:      (.rate_limits.seven_day.used_percentage // ""),
-  D7R:     (.rate_limits.seven_day.resets_at // "")
+  D7:      (.rate_limits.seven_day.used_percentage // "")
 } | to_entries[] | "\(.key)=\(.value | tostring | @sh)"' 2>/dev/null)"
 
-COLS=${COLUMNS:-120}
+COLS=${COLUMNS:-120}; WIDE=1; [ "$COLS" -lt 100 ] && WIDE=0
 lvl() { local p=${1%.*}; [ -z "$p" ] && p=0; if [ "$p" -ge 80 ]; then printf '%s' "$RED"; elif [ "$p" -ge 50 ]; then printf '%s' "$YELLOW"; else printf '%s' "$GREEN"; fi; }
 human() { awk -v n="${1:-0}" 'BEGIN{ if (n>=1000000) printf "%.1fM", n/1000000; else if (n>=1000) printf "%.0fk", n/1000; else printf "%d", n }'; }
-until_ts() { # resets_at (epoch s/ms or ISO-8601) -> "2h10m"
-  local t=$1 now s; [ -z "$t" ] && return
+until_ts() { # epoch s/ms or ISO-8601 -> "2h10m"
+  local t=$1 s; [ -z "$t" ] && return
   case "$t" in *[!0-9.]*) s=$(date -d "$t" +%s 2>/dev/null) || return ;; *) s=${t%.*}; [ ${#s} -gt 11 ] && s=$((s / 1000)) ;; esac
-  now=$(date +%s); s=$((s - now)); [ $s -le 0 ] && return
-  if [ $s -ge 86400 ]; then printf '%dd%dh' $((s/86400)) $((s%86400/3600)); elif [ $s -ge 3600 ]; then printf '%dh%02dm' $((s/3600)) $((s%3600/60)); else printf '%dm' $((s/60)); fi
+  s=$((s - $(date +%s))); [ $s -le 0 ] && return
+  if [ $s -ge 86400 ]; then printf '%dd%dh' $((s/86400)) $((s%86400/3600)); elif [ $s -ge 3600 ]; then printf '%dh%02dm' $((s/3600)) $((s%3600/60)); else printf '%dm' $(( (s+59)/60 )); fi
 }
 
-# ── row 1 ──
+# ── git ──
 dir=${DIR/#$HOME/\~}; base=${dir##*/}; parent=${dir%/*}; parent=${parent##*/}
 if [ "$dir" != "$base" ] && [ -n "$parent" ]; then short="$parent/$base"; else short="$dir"; fi
 branch=$(git -C "$DIR" --no-optional-locks branch --show-current 2>/dev/null)
+[ -z "$branch" ] && branch=$(git -C "$DIR" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
 gitinfo=""
 if [ -n "$branch" ]; then
-  [ -n "$(git -C "$DIR" --no-optional-locks status --porcelain 2>/dev/null | head -1)" ] && branch="$branch*"
+  counts=$(git -C "$DIR" --no-optional-locks status --porcelain 2>/dev/null | awk '
+    /^\?\?/ {u++; next} { if (substr($0,1,1)!=" ") s++; if (substr($0,2,1)!=" ") m++ }
+    END { printf "%d %d %d", s, m, u }')
+  set -- $counts
+  [ "${1:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$GREEN")+$1"
+  [ "${2:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$YELLOW")~$2"
+  [ "${3:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$MUTED")?$3"
   ab=$(git -C "$DIR" --no-optional-locks rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)
-  if [ -n "$ab" ]; then set -- $ab; [ "$2" -gt 0 ] && gitinfo="$gitinfo ↑$2"; [ "$1" -gt 0 ] && gitinfo="$gitinfo ↓$1"; fi
+  if [ -n "$ab" ]; then set -- $ab; [ "$2" -gt 0 ] && gitinfo="$gitinfo $(fg "$CYAN")↑$2"; [ "$1" -gt 0 ] && gitinfo="$gitinfo $(fg "$ORANGE")↓$1"; fi
 fi
+
+# ── row 1 (left) ──
 model="✻ $MODEL"; [ "$FAST" = true ] && model="$model ⚡"
-l1="$(bg "$ACCENT")$(fg "$BG")$B $model $R"
+l1="$(fg "$ACCENT")$CAP$(bg "$ACCENT")$(fg "$BG")$B$model $R"
 if [ -n "$branch" ]; then
-  l1="$l1$(fg "$ACCENT")$(bg "$SURFACE")$SEP$R$(bg "$SURFACE")$(fg "$FG") $IDIR$short $R"
-  l1="$l1$(fg "$SURFACE")$(bg "$SURFACE2")$SEP$R$(bg "$SURFACE2")$(fg "$ACCENT2") $IGIT$branch$(fg "$YELLOW")$gitinfo $R$(fg "$SURFACE2")$SEP$R"
+  l1="$l1$(fg "$ACCENT")$(bg "$SURFACE")$SEP$R$(bg "$SURFACE")$(fg "$FG") $IDIR$(link "$REPO" "$short") $R"
+  l1="$l1$(fg "$SURFACE")$(bg "$SURFACE2")$SEP$R$(bg "$SURFACE2")$(fg "$ACCENT2") $IGIT$branch$gitinfo $R$(fg "$SURFACE2")$SEP$R"
 else
   l1="$l1$(fg "$ACCENT")$(bg "$SURFACE")$SEP$R$(bg "$SURFACE")$(fg "$FG") $IDIR$short $R$(fg "$SURFACE")$SEP$R"
 fi
 [ -n "$WTREE" ] && l1="$l1  $(fg "$CYAN")$ITREE$WTREE$R"
 if [ -n "$PRN" ]; then
   case "$PRS" in approved) pc=$GREEN ;; changes_requested) pc=$RED ;; draft) pc=$MUTED ;; *) pc=$YELLOW ;; esac
-  l1="$l1  $(fg "$pc")$IPR#$PRN${PRS:+ ${PRS//_/ }}$R"
+  l1="$l1  $(fg "$pc")$(link "$PRURL" "$IPR#$PRN")${PRS:+ ${PRS//_/ }}$R"
 fi
 [ -n "$AGENT" ] && l1="$l1  $(fg "$BLUE")$IBOT$AGENT$R"
-[ -n "$STYLE" ] && [ "$STYLE" != default ] && l1="$l1  $(fg "$MUTED")✎ $STYLE$R"
+[ "$WIDE" = 1 ] && [ -n "$STYLE" ] && [ "$STYLE" != default ] && l1="$l1  $(fg "$MUTED")✎ $STYLE$R"
 case "$VIM" in
   NORMAL) l1="$l1  $(bg "$BLUE")$(fg "$BG")$B NORMAL $R" ;;
   INSERT) l1="$l1  $(bg "$GREEN")$(fg "$BG")$B INSERT $R" ;;
   VISUAL*) l1="$l1  $(bg "$MAGENTA")$(fg "$BG")$B $VIM $R" ;;
 esac
 
-# ── row 2 ──
+# ── row 1 (right): session name + prompt-cache state ──
+r1=""
+[ -n "$SNAME" ] && r1="$(fg "$ACCENT2")$B$SNAME$R"
+if [ "$CWARM" = true ]; then
+  left=$(until_ts "$CEXP"); r1="$r1${r1:+  }$(fg "$GREEN")$ICACHE${left:-warm}$R"
+elif [ "$CWARM" = false ] && [ "$CSEEN" = true ]; then
+  r1="$r1${r1:+  }$(fg "$MUTED")${ICACHE}cold$R"
+fi
+if [ -n "$r1" ] && [ "$WIDE" = 1 ]; then
+  pad=$(( COLS - 6 - $(vislen "$l1") - $(vislen "$r1") ))
+  [ $pad -ge 2 ] && l1="$l1$(printf '%*s' $pad '')$r1"
+fi
+
+# ── row 2: heat-gradient context bar ──
 pct=$(printf '%.0f' "${PCT:-0}" 2>/dev/null || echo 0)
-cc=$(lvl "$pct"); width=12
+cc=$(lvl "$pct"); width=14; [ "$WIDE" = 0 ] && width=8
 filled=$(( (pct * width + 50) / 100 )); [ $filled -gt $width ] && filled=$width
-bar=""; i=0; while [ $i -lt $width ]; do [ $i -eq $filled ] && bar="$bar$(fg "$SURFACE2")"; [ $i -lt $filled ] && bar="$bar▰" || bar="$bar▱"; i=$((i+1)); done
-l2="$(fg "$MUTED")$ICTX$R$(fg "$cc")$bar$R $(fg "$cc")$B$pct%$R"
+bar=""; i=0
+while [ $i -lt $width ]; do
+  if [ $i -lt $filled ]; then
+    h=$(( i * 100 / (width - 1) ))   # position along the bar: green → yellow → red
+    if [ $h -le 50 ]; then c=$(mix "$YELLOW" "$GREEN" $((h * 2))); else c=$(mix "$RED" "$YELLOW" $(((h - 50) * 2))); fi
+    bar="$bar$(fg "$c")━"
+  else bar="$bar$(fg "$SURFACE2")━"; fi
+  i=$((i+1))
+done
+l2="$(fg "$MUTED")$ICTX$R$bar$R $(fg "$cc")$B$pct%$R"
 [ "${CTXMAX:-0}" -gt 0 ] 2>/dev/null && l2="$l2 $(fg "$MUTED")$(human "$TOK")/$(human "$CTXMAX")$R"
 l2="$l2  $(fg "$SURFACE2")│$R  $(fg "$YELLOW")\$$(printf '%.2f' "${COST:-0}" 2>/dev/null || echo 0.00)$R"
 l2="$l2  $(fg "$GREEN")+$ADDED$R $(fg "$RED")-$REMOVED$R"
@@ -1484,7 +1567,7 @@ if [ -n "$H5" ]; then
   p5=$(printf '%.0f' "$H5" 2>/dev/null || echo 0); r5=$(until_ts "$H5R")
   l2="$l2  $(fg "$SURFACE2")│$R  $(fg "$MUTED")5h$R $(fg "$(lvl "$p5")")$p5%$R${r5:+ $(fg "$MUTED")↻ $r5$R}"
 fi
-if [ -n "$D7" ] && [ "$COLS" -ge 100 ]; then
+if [ -n "$D7" ] && [ "$WIDE" = 1 ]; then
   p7=$(printf '%.0f' "$D7" 2>/dev/null || echo 0)
   l2="$l2  $(fg "$MUTED")7d$R $(fg "$(lvl "$p7")")$p7%$R"
 fi
@@ -1495,6 +1578,21 @@ EOF
   chmod +x "$STATUSLINE"
 }
 
+write_claude_hook() { # Claude activity → tmux window badge (✻ working · ◆ needs you · ✓ done)
+  mkdir -p "$CLAUDE_DIR"
+  cat > "$CLAUDE_HOOK" <<'EOF'
+#!/usr/bin/env bash
+# glowup: mirror Claude Code's state onto its tmux window (read by glowup's tmux theme)
+state=${1:-}; cat >/dev/null 2>&1
+[ -n "${TMUX:-}" ] && [ -n "${TMUX_PANE:-}" ] && command -v tmux >/dev/null 2>&1 || exit 0
+if [ "$state" = clear ]; then tmux set-option -wqu -t "$TMUX_PANE" @claude 2>/dev/null
+else tmux set-option -wq -t "$TMUX_PANE" @claude "$state" 2>/dev/null; fi
+tmux refresh-client -S 2>/dev/null
+exit 0
+EOF
+  chmod +x "$CLAUDE_HOOK"
+}
+
 claude_settings() { # claude_settings apply|remove
   mkdir -p "$CLAUDE_DIR"
   [ "$1" = remove ] && [ ! -f "$CLAUDE_SETTINGS" ] && return 0
@@ -1502,9 +1600,22 @@ claude_settings() { # claude_settings apply|remove
     printf '    "theme": "custom:glowup-%s",\n    "statusLine": {"type": "command", "command": "%s", "refreshInterval": 30}\n' "$THEME" "$STATUSLINE"; return 1; }
   backup "$CLAUDE_SETTINGS"
   [ -f "$CLAUDE_SETTINGS" ] || echo '{}' > "$CLAUDE_SETTINGS"
-  python3 - "$1" "$CLAUDE_SETTINGS" "custom:glowup-$THEME" "$STATUSLINE" <<'PY' || return 1
+  python3 - "$1" "$CLAUDE_SETTINGS" "custom:glowup-$THEME" "$STATUSLINE" "$CLAUDE_HOOK" <<'PY' || return 1
 import json, os, sys, tempfile
-mode, path, theme, cmd = sys.argv[1:5]
+mode, path, theme, cmd, hook = sys.argv[1:6]
+HOOK_EVENTS = {"UserPromptSubmit": "working", "PostToolUse": "working", "Notification": "waiting",
+               "Stop": "done", "SessionEnd": "clear"}
+def strip_glowup_hooks(d):
+    hooks = d.get("hooks")
+    if not isinstance(hooks, dict): return
+    for ev in list(hooks):
+        groups = []
+        for g in hooks[ev] if isinstance(hooks[ev], list) else []:
+            hs = [h for h in g.get("hooks", []) if "glowup-hook" not in str(h.get("command", ""))]
+            if hs: g["hooks"] = hs; groups.append(g)
+        if groups: hooks[ev] = groups
+        else: hooks.pop(ev)
+    if not hooks: d.pop("hooks")
 verbs = ["Glowing up", "Vibing", "Synthwaving", "Caffeinating", "Pixel-pushing", "Moonwalking",
          "Conjuring", "Riffing", "Spelunking", "Neon-ing", "Tmuxing", "Starshipping", "Grokking",
          "Shimmering", "Rice-ing", "Defragmenting vibes", "Compiling sparkles", "Polishing pixels"]
@@ -1515,6 +1626,7 @@ tips = {"label": "glowup", "tips": [
     {"id": "glowup-t", "text": "Type t in any folder to jump into a tmux session named after it"},
     {"id": "glowup-cc", "text": "Shell shortcuts: cc = claude, ccc = continue, ccr = resume"},
     {"id": "glowup-lg", "text": "tmux: prefix g pops up lazygit, prefix b pops up btop"},
+    {"id": "glowup-badges", "text": "tmux tabs show Claude's state: ✻ working · ◆ needs you · ✓ done"},
     {"id": "glowup-doctor", "text": "Something off? glowup doctor checks tools, fonts and config"}]}
 try:
     with open(path) as f: txt = f.read().strip()
@@ -1530,11 +1642,16 @@ if mode == "apply":
         d["spinnerVerbs"] = {"mode": "append", "verbs": verbs}
     if "spinnerTipsOverride" not in d or ours_tips(d["spinnerTipsOverride"]):
         d["spinnerTipsOverride"] = tips
+    strip_glowup_hooks(d)
+    hooks = d.setdefault("hooks", {})
+    for ev, state in HOOK_EVENTS.items():
+        hooks.setdefault(ev, []).append({"hooks": [{"type": "command", "command": f"{hook} {state}", "timeout": 5}]})
 else:
     if str(d.get("theme", "")).startswith("custom:glowup-"): d.pop("theme")
     if "statusline-glowup" in str(d.get("statusLine", {}).get("command", "")): d.pop("statusLine")
     if ours_verbs(d.get("spinnerVerbs")): d.pop("spinnerVerbs")
     if ours_tips(d.get("spinnerTipsOverride")): d.pop("spinnerTipsOverride")
+    strip_glowup_hooks(d)
 fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".")
 with os.fdopen(fd, "w") as f:
     json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
@@ -1545,7 +1662,8 @@ PY
 write_claude() {
   write_claude_themes
   write_statusline
-  if claude_settings apply; then ok "claude → theme custom:glowup-$THEME · 2-row status line · tips · spinner verbs"
+  write_claude_hook
+  if claude_settings apply; then ok "claude → theme custom:glowup-$THEME · status line v3 · tmux activity badges · tips"
   else warn "claude themes written, but settings.json was not updated"; fi
 }
 
@@ -1682,7 +1800,7 @@ uninstall() {
   load_theme "${THEME:-$DEFAULT_THEME}" >/dev/null 2>&1 || load_theme "$DEFAULT_THEME"
   [ "$DO_WT" = 1 ] && is_wsl && { f=$(wt_settings_path) && grep -q '"glowup"' "$f"; } && write_wt remove
   claude_settings remove && ok "claude settings cleaned"
-  rm -f "$CLAUDE_DIR"/themes/glowup-*.json "$STATUSLINE"
+  rm -f "$CLAUDE_DIR"/themes/glowup-*.json "$STATUSLINE" "$CLAUDE_HOOK"
   rm -f "$GDIR"/tmux.conf "$GDIR"/tmux-theme.conf "$GDIR"/fish-theme.fish "$GDIR"/bash-theme.bash "$GDIR"/glowup.bash \
         "$GLOWUP_GITCONFIG" "$GDIR"/palette.env "$STATE" "$BIN/glowup"
   ok "done — backups kept in $BK (installed tools were left in place)"
@@ -1693,7 +1811,8 @@ summary() {
 
 ${CP}${CB}  ✦ all set!${C0}
 
-  ${CB}Claude Code${C0}  restart it · /theme lists every glowup-* theme · 2-row status line
+  ${CB}Claude Code${C0}  restart it · /theme lists every glowup-* theme · status line v3
+                 tmux tabs show Claude's state: ✻ working  ◆ needs you  ✓ done
   ${CB}tmux${C0}         prefix is ${CB}Ctrl-a${C0} (Ctrl-b still works)
                  a  Claude in a side pane      A  Claude in a new window
                  |  -  split                   h j k l  move · Alt+arrows too
