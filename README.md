@@ -7,6 +7,7 @@ One script to rebuild and theme a terminal: toolchain, shells, tmux, prompt and 
 ```bash
 ./glowup.sh                     # pick a theme and install (first run)
 glowup theme [name|random]      # switch theme everywhere
+glowup claude [name]            # switch only Claude Code (hacker, sakura, glowup-nord …)
 glowup tools [--check|--list]   # install / audit the toolchain
 glowup doctor                   # check setup
 glowup uninstall                # remove glowup's changes (backups kept)

@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.4.0"
+VERSION="2.5.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1718,6 +1718,40 @@ install_claude_plugins() {
   done
 }
 
+# glowup claude [name] — set only Claude Code's theme (picker when no name)
+cmd_claude_theme() {
+  local t="${1:-}" id list x
+  list=$(for x in $THEMES; do echo "glowup-$x"; done
+         printf '%s\n' hacker sakura voltage royal crunch xody dark light dark-daltonized light-daltonized dark-ansi light-ansi)
+  if [ -z "$t" ]; then
+    if has fzf && tty_ok; then t=$(printf '%s\n' "$list" | fzf --height=60% --layout=reverse --border=rounded --prompt='claude theme ❯ ' --header='glowup-* palettes · animated plugin themes · built-ins')
+    else printf '%s\n' "$list"; return 0; fi
+  fi
+  [ -z "$t" ] && return 0
+  case "$t" in
+    custom:*) id=$t ;;
+    glowup-*) id="custom:$t" ;;
+    hacker) id="custom:hacker-terminal:hacker" ;;
+    sakura|voltage|royal|crunch|xody) id="custom:theme-pack:$t" ;;
+    dark|light|dark-daltonized|light-daltonized|dark-ansi|light-ansi|auto) id=$t ;;
+    *) if load_theme "$t" 2>/dev/null; then id="custom:glowup-$t"; else err "unknown Claude theme: $t (run: glowup claude to see the list)"; return 1; fi ;;
+  esac
+  has python3 || { err "python3 needed"; return 1; }
+  backup "$CLAUDE_SETTINGS"
+  python3 - "$CLAUDE_SETTINGS" "$id" <<'PY' || return 1
+import json, os, sys, tempfile
+path, theme = sys.argv[1:3]
+try: d = json.load(open(path))
+except FileNotFoundError: d = {}
+d["theme"] = theme
+fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".")
+with os.fdopen(fd, "w") as f: json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
+if os.path.exists(path): os.chmod(tmp, os.stat(path).st_mode & 0o777)
+os.replace(tmp, path)
+PY
+  ok "Claude Code theme → $id ${CD}(open sessions may need a restart)${C0}"
+}
+
 write_claude() {
   write_claude_themes
   write_statusline
@@ -1907,6 +1941,9 @@ usage:
   glowup list                    list themes
   glowup preview NAME            preview a theme
   glowup font                    install JetBrainsMono Nerd Font
+  glowup claude [NAME]           set only Claude Code's theme (picker if none):
+                                 glowup-<palette>, hacker, sakura, voltage, royal,
+                                 crunch, xody, dark, light …
   glowup plugins                 install the animated Claude themes (hacker, sakura,
                                  voltage, royal, crunch, xody) — pick them in /theme
   glowup buddy [top|side|off|on] Clawd on top of / beside the Claude Code status line
@@ -1931,6 +1968,7 @@ case "${1:-}" in
   -h|--help|help) usage ;;
   -v|--version) echo "glowup $VERSION" ;;
   plugins) install_claude_plugins ;;
+  claude) cmd_claude_theme "${2:-}" ;;
   buddy) case "${2:-}" in
            off) mkdir -p "$GDIR"; : > "$GDIR/buddy-off"; ok "Clawd is off (glowup buddy on to bring him back)" ;;
            on|"") rm -f "$GDIR/buddy-off"; ok "Clawd is back" ;;
