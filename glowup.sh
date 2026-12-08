@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.3.0"
+VERSION="2.4.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -47,7 +47,7 @@ case "$SELF" in /*) ;; *) SELF="$PWD/$SELF" ;; esac
 # ── defaults (overridden by state file / flags) ──────────────────────────
 THEME="" ICONS="nerd" TMUX_CONF="" ASSUME_YES=0
 DO_TMUX=1 DO_FISH=1 DO_BASH=1 DO_CLAUDE=1 DO_DEPS=1 DO_GIT=1 DO_APPS=1 DO_WT=1
-TOOL_GROUPS="$TOOL_GROUPS_ALL" WT_PREV_SCHEME=""
+DO_PLUGINS=1 TOOL_GROUPS="$TOOL_GROUPS_ALL" WT_PREV_SCHEME=""
 # shellcheck disable=SC1090
 [ -f "$STATE" ] && . "$STATE"
 
@@ -311,6 +311,7 @@ DO_CLAUDE=$DO_CLAUDE
 DO_GIT=$DO_GIT
 DO_APPS=$DO_APPS
 DO_WT=$DO_WT
+DO_PLUGINS=$DO_PLUGINS
 TOOL_GROUPS="$TOOL_GROUPS"
 TMUX_CONF="$TMUX_CONF"
 WT_PREV_SCHEME="$WT_PREV_SCHEME"
@@ -1676,7 +1677,9 @@ except json.JSONDecodeError as e:
 ours_verbs = lambda v: isinstance(v, dict) and v.get("verbs") in (verbs, old_verbs)
 ours_tips = lambda v: isinstance(v, dict) and v.get("label") == "glowup"
 if mode == "apply":
-    d["theme"] = theme
+    # respect an animated plugin theme picked in /theme (hacker-terminal / theme-pack)
+    if not str(d.get("theme", "")).startswith(("custom:theme-pack:", "custom:hacker-terminal:")):
+        d["theme"] = theme
     d["statusLine"] = {"type": "command", "command": cmd, "padding": 0, "refreshInterval": 2, "hideVimModeIndicator": True}
     if "spinnerVerbs" not in d or ours_verbs(d["spinnerVerbs"]):
         d["spinnerVerbs"] = {"mode": "append", "verbs": verbs}
@@ -1697,6 +1700,22 @@ with os.fdopen(fd, "w") as f:
     json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
 os.chmod(tmp, os.stat(path).st_mode & 0o777); os.replace(tmp, path)
 PY
+}
+
+# Animated Claude Code themes (third-party, MIT): https://github.com/CodySpooner/ClaudeCodeThemes
+#   hacker-terminal → Hacker (matrix rain + boot banner)
+#   theme-pack      → Sakura, Voltage, Royal, Crunch, Xody (animations, banners)
+# They only use Claude Code's plugin UI API: no network, files or shell. Pick them in /theme.
+CLAUDE_THEME_MARKET="CodySpooner/ClaudeCodeThemes"
+CLAUDE_THEME_PLUGINS="hacker-terminal theme-pack"
+install_claude_plugins() {
+  has claude || { warn "claude not found — skipping animated Claude themes"; return 0; }
+  local installed p; installed=$(claude plugin list --json 2>/dev/null)
+  for p in $CLAUDE_THEME_PLUGINS; do
+    if printf '%s' "$installed" | grep -q "\"$p@"; then ok "claude plugin $p ${CD}(already installed)${C0}"; continue; fi
+    if claude plugin install "$p" --marketplace "$CLAUDE_THEME_MARKET" -y >/dev/null 2>&1; then ok "claude plugin $p"
+    else warn "claude plugin $p failed — try: claude plugin install $p --marketplace $CLAUDE_THEME_MARKET"; fi
+  done
 }
 
 write_claude() {
@@ -1751,6 +1770,7 @@ cmd_install() {
       --no-git) DO_GIT=0 ;;
       --no-apps) DO_APPS=0 ;;
       --no-wt) DO_WT=0 ;;
+      --no-plugins) DO_PLUGINS=0 ;;
       -y|--yes) ASSUME_YES=1 ;;
       *) err "unknown option: $1"; usage; exit 1 ;;
     esac
@@ -1767,6 +1787,7 @@ cmd_install() {
   say "Writing config (backups → $BK)"
   install_self
   apply_all
+  if [ "$DO_CLAUDE" = 1 ] && [ "$DO_PLUGINS" = 1 ]; then say "Animated Claude Code themes"; install_claude_plugins; fi
 
   if [ "$DO_FISH" = 1 ] && has fish; then
     local fishp; fishp=$(command -v fish)
@@ -1844,6 +1865,7 @@ uninstall() {
   rm -f "$GDIR"/tmux.conf "$GDIR"/tmux-theme.conf "$GDIR"/fish-theme.fish "$GDIR"/bash-theme.bash "$GDIR"/glowup.bash \
         "$GLOWUP_GITCONFIG" "$GDIR"/palette.env "$STATE" "$BIN/glowup"
   ok "done — backups kept in $BK (installed tools were left in place)"
+  has claude && say "Animated themes stay installed; remove with: claude plugin uninstall hacker-terminal theme-pack"
 }
 
 summary() {
@@ -1851,7 +1873,8 @@ summary() {
 
 ${CP}${CB}  ✦ all set!${C0}
 
-  ${CB}Claude Code${C0}  restart it · /theme lists every glowup-* theme · status line v3
+  ${CB}Claude Code${C0}  restart it · /theme lists every glowup-* theme + animated Hacker,
+                 Sakura, Voltage, Royal, Crunch, Xody · status line v3
                  tmux tabs show Claude's state: ✻ working  ◆ needs you  ✓ done
   ${CB}tmux${C0}         prefix is ${CB}Ctrl-a${C0} (Ctrl-b still works)
                  a  Claude in a side pane      A  Claude in a new window
@@ -1877,13 +1900,15 @@ usage:
   glowup install [options]       --theme NAME   --tools=core,cli,dev,cloud,net,gui
                                  --minimal (core tools only)   --plain   -y
                                  --no-tools --no-tmux --no-bash --no-fish
-                                 --no-claude --no-git --no-apps --no-wt
+                                 --no-claude --no-git --no-apps --no-wt --no-plugins
   glowup tools [GROUP…]          install the toolchain (default: all groups)
   glowup tools --check | --list  show what's missing / what each group holds
   glowup theme [NAME|random]     switch theme everywhere
   glowup list                    list themes
   glowup preview NAME            preview a theme
   glowup font                    install JetBrainsMono Nerd Font
+  glowup plugins                 install the animated Claude themes (hacker, sakura,
+                                 voltage, royal, crunch, xody) — pick them in /theme
   glowup buddy [top|side|off|on] Clawd on top of / beside the Claude Code status line
   glowup doctor                  check your setup
   glowup uninstall [-y]          remove glowup's changes (keeps installed tools)
@@ -1905,6 +1930,7 @@ case "${1:-}" in
   uninstall) case "${2:-}" in -y|--yes) ASSUME_YES=1 ;; esac; uninstall ;;
   -h|--help|help) usage ;;
   -v|--version) echo "glowup $VERSION" ;;
+  plugins) install_claude_plugins ;;
   buddy) case "${2:-}" in
            off) mkdir -p "$GDIR"; : > "$GDIR/buddy-off"; ok "Clawd is off (glowup buddy on to bring him back)" ;;
            on|"") rm -f "$GDIR/buddy-off"; ok "Clawd is back" ;;
