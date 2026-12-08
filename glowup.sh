@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.6.0"
+VERSION="2.6.1"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1736,6 +1736,19 @@ install_claude_plugins() {
     if claude plugin install "$p" --marketplace "$CLAUDE_THEME_MARKET" -y >/dev/null 2>&1; then ok "claude plugin $p"
     else warn "claude plugin $p failed — try: claude plugin install $p --marketplace $CLAUDE_THEME_MARKET"; fi
   done
+  # installed ≠ active: their matrix rain / boot banners draw whatever /theme says,
+  # so keep them off until one of their themes is picked (glowup claude hacker …)
+  claude_theme_plugins_for ""
+}
+
+# claude_theme_plugins_for <plugin|""> — enable only that animated-theme plugin, disable the rest
+claude_theme_plugins_for() {
+  has claude || return 0
+  local want="${1:-}" p
+  for p in $CLAUDE_THEME_PLUGINS; do
+    if [ "$p" = "$want" ]; then claude plugin enable "$p@claude-code-themes" >/dev/null 2>&1 || true
+    else claude plugin disable "$p@claude-code-themes" >/dev/null 2>&1 || true; fi
+  done
 }
 
 # glowup claude [name] — set only Claude Code's theme (picker when no name)
@@ -1769,6 +1782,11 @@ with os.fdopen(fd, "w") as f: json.dump(d, f, indent=2, ensure_ascii=False); f.w
 if os.path.exists(path): os.chmod(tmp, os.stat(path).st_mode & 0o777)
 os.replace(tmp, path)
 PY
+  case "$id" in
+    custom:hacker-terminal:*) claude_theme_plugins_for hacker-terminal ;;
+    custom:theme-pack:*)      claude_theme_plugins_for theme-pack ;;
+    *)                        claude_theme_plugins_for "" ;;
+  esac
   ok "Claude Code theme → $id ${CD}(open sessions may need a restart)${C0}"
 }
 
@@ -1778,6 +1796,12 @@ write_claude() {
   write_claude_hook
   if claude_settings apply; then ok "claude → theme custom:glowup-$THEME · status line v3 · tmux activity badges · tips"
   else warn "claude themes written, but settings.json was not updated"; fi
+  local cur; cur=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("theme",""))' "$CLAUDE_SETTINGS" 2>/dev/null)
+  case "$cur" in
+    custom:hacker-terminal:*) claude_theme_plugins_for hacker-terminal ;;
+    custom:theme-pack:*)      claude_theme_plugins_for theme-pack ;;
+    *)                        claude_theme_plugins_for "" ;;
+  esac
 }
 
 # ═════════════════════════════════════════════════════════════════════════
