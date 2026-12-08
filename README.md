@@ -16,6 +16,7 @@ glowup uninstall                # remove glowup's changes (backups kept)
 
 - **Custom theme** per palette (~70 colour tokens: prompt, diffs, shimmer, subagents, ultrathink rainbow) — `/theme` lists them all
 - **Status line v3** — model · folder (links to the repo) · branch with staged/modified/untracked and ahead/behind · PR link and review state · worktree, agent, output style, vim mode · session name and prompt-cache countdown on the right · heat-gradient context bar with token count · cost, lines changed, session time · 5h/7d usage limits with reset countdown · effort. Adapts to narrow terminals.
+- **Clawd sits next to you** — Claude Code's own mascot, drawn in its real colour and shape beside the status line: legs stepping while Claude works, arms up when it needs you, `✓` when done, a warning when context is nearly full. `glowup buddy off` hides him.
 - **Live activity in tmux tabs** via Claude Code hooks: `✻` working · `◆` needs you · `✓` done
 - glowup tips in the spinner, extra spinner verbs; tmux `prefix a` / `prefix A` open Claude in a split / window
 

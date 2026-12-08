@@ -17,6 +17,9 @@ FONT = "'JetBrains Mono','SFMono-Regular',Menlo,Consolas,'Liberation Mono',monos
 CAP_R, CAP_L = "", ""
 ICON_MAP = {"": "⎇", "": "▸", "": "◷", "": "▦", "": "❯", "": "⌂",
             "": "◉", "": "⇄", "": "◆", "": "◆", "": "⤢"}
+QUAD = {"▘": "1000", "▝": "0100", "▖": "0010", "▗": "0001", "▀": "1100", "▄": "0011", "▌": "1010", "▐": "0101",
+        "▛": "1110", "▜": "1101", "▙": "1011", "▟": "0111", "█": "1111", "▚": "1001", "▞": "0110"}
+QUAD = {k: [c == "1" for c in v] for k, v in QUAD.items()}
 SGR = re.compile(r"\x1b\[([0-9;]*)m")
 OSC = re.compile(r"\x1b\]8;;[^\x1b]*\x1b\\")
 
@@ -75,6 +78,11 @@ def render_lines(lines, x0, y0, fg0):
                     out.append(f'<path d="M{x:.1f},{y:.1f} a{CW:.1f},{r} 0 0 1 0,{LH} z" fill="{fg}"/>')
                 else:
                     out.append(f'<path d="M{x + CW:.1f},{y:.1f} a{CW:.1f},{r} 0 0 0 0,{LH} z" fill="{fg}"/>')
+                continue
+            if ch in QUAD:   # quadrant blocks (Clawd): draw each filled quarter as a pixel
+                for k, (qx, qy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
+                    if QUAD[ch][k]:
+                        out.append(f'<rect x="{x + qx * CW / 2:.2f}" y="{y + qy * LH / 2:.2f}" width="{CW / 2 + 0.5:.2f}" height="{LH / 2 + 0.5:.2f}" fill="{fg}" shape-rendering="crispEdges"/>')
                 continue
             if ch in "━▰▱":   # bar cells: draw solid blocks so they don't depend on the font
                 out.append(f'<rect x="{x:.1f}" y="{y + LH / 2 - 3.5:.1f}" width="{CW + 0.4:.1f}" height="7" fill="{fg}"/>')
@@ -136,10 +144,10 @@ def gallery(per_row=2):
     blocks = []
     for t in ts:
         p, lines = palette(t), preview(t)
-        pick = [lines[3], "", lines[6], "", lines[13], lines[14]]   # swatches, tmux bar, status line ×2
+        pick = [lines[3], "", lines[6], "", lines[13], lines[14], lines[15]]   # swatches, tmux bar, Clawd + status line
         blocks.append((p, pick))
     cols = max(len(SGR.sub("", OSC.sub("", l))) for _, b in blocks for l in b)
-    bw, bh, gap = int(cols * CW + 44), int(6 * LH + 62), 18
+    bw, bh, gap = int(cols * CW + 44), int(7 * LH + 62), 18
     rows = (len(blocks) + per_row - 1) // per_row
     W, H = per_row * bw + (per_row + 1) * gap, rows * bh + (rows + 1) * gap
     body = []

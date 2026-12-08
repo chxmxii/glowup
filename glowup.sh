@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.1.0"
+VERSION="2.2.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -238,6 +238,8 @@ preview() {
     "$R$(bgc "$SURFACE2")$(fgc "$ACCENT2")$RR$(fgc "$FG")" "" "$I_GIT" "$R$(fgc "$SURFACE2")$RR" "$R"
   printf '  %s❯%s %sgit%s %scommit%s %s"ship it"%s\n' "$(fgc "$GREEN")$B" "$R" "$(fgc "$BLUE")" "$R" "$(fgc "$FG")" "$R" "$(fgc "$GREEN")" "$R"
   printf '\n  %sclaude code status line%s\n  ' "$(fgc "$MUTED")" "$R"
+  local O; O=$(fgc '#d77757')
+  printf '%s▐▟▛███▜▙▌%s  ' "$O" "$R"
   printf '%s%s%s%s ✻ Opus %s%s%s%s %s code/app %s%s %s main %s+2 %s~1 %s↑3 %s%s%s  %s%s #7 approved%s\n  ' \
     "$(fgc "$ACCENT")" "$RL" "$(bgc "$ACCENT")$(fgc "$BG")" "$B" "$R" "$(fgc "$ACCENT")$(bgc "$SURFACE")" "$RR" "$(fgc "$FG")" "$I_DIR" \
     "$R$(fgc "$SURFACE")$(bgc "$SURFACE2")$RR" "$(fgc "$ACCENT2")" "$I_GIT" "$(fgc "$GREEN")" "$(fgc "$YELLOW")" "$(fgc "$CYAN")" "$R$(fgc "$SURFACE2")" "$RR" "$R" "$(fgc "$GREEN")" "" "$R"
@@ -248,9 +250,12 @@ preview() {
       bar="$bar$(fgc "$c")━"
     else bar="$bar$(fgc "$SURFACE2")━"; fi
   done
-  printf '%s%s %s%s64%%%s %s128k/200k%s  %s│%s  %s$1.84%s  %s+342%s %s-27%s  %s%s 52m%s  %s│%s  %s5h%s %s23%%%s %s↻ 2h10m%s  %s◆ high%s\n\n' \
+  printf '%s ▐█████▌ %s  ' "$O" "$R"
+  printf '%s%s %s%s64%%%s %s128k/200k%s  %s│%s  %s$1.84%s  %s+342%s %s-27%s  %s%s 52m%s\n' \
     "$bar" "$R" "$(fgc "$YELLOW")" "$B" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$YELLOW")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$RED")" "$R" \
-    "$(fgc "$MUTED")" "$I_CLOCK" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$MAGENTA")" "$R"
+    "$(fgc "$MUTED")" "$I_CLOCK" "$R"
+  printf '  %s  ▘▘ ▝▝  %s  %s◆ needs you%s  %s│%s  %s5h%s %s23%%%s %s↻ 2h10m%s  %s◆ high%s\n\n' \
+    "$O" "$R" "$(fgc "$YELLOW")$B" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$MAGENTA")" "$R"
 }
 
 pick_theme() { # prints chosen theme on stdout
@@ -1456,6 +1461,7 @@ eval "$(printf '%s' "$input" | jq -r '{
   MODEL:   (.model.display_name // "Claude"),
   DIR:     (.workspace.current_dir // .cwd // "."),
   SNAME:   (.session_name // ""),
+  SID:     (.session_id // ""),
   PCT:     (.context_window.used_percentage // 0),
   CTXMAX:  (.context_window.context_window_size // 0),
   TOK:     ((.context_window.current_usage // {}) | ((.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0))),
@@ -1490,6 +1496,12 @@ until_ts() { # epoch s/ms or ISO-8601 -> "2h10m"
   s=$((s - $(date +%s))); [ $s -le 0 ] && return
   if [ $s -ge 86400 ]; then printf '%dd%dh' $((s/86400)) $((s%86400/3600)); elif [ $s -ge 3600 ]; then printf '%dh%02dm' $((s/3600)) $((s%3600/60)); else printf '%dm' $(( (s+59)/60 )); fi
 }
+
+# ── Clawd state (written by glowup-hook.sh) ──
+GCFG="${XDG_CONFIG_HOME:-$HOME/.config}/glowup"; GCACHE="${XDG_CACHE_HOME:-$HOME/.cache}/glowup/claude"
+BUDDY=1; [ -f "$GCFG/buddy-off" ] && BUDDY=0
+CSTATE=""; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && CSTATE=$(cat "$GCACHE/$SID" 2>/dev/null)
+BUDW=0; [ "$BUDDY" = 1 ] && BUDW=11
 
 # ── git ──
 dir=${DIR/#$HOME/\~}; base=${dir##*/}; parent=${dir%/*}; parent=${parent##*/}
@@ -1540,7 +1552,7 @@ elif [ "$CWARM" = false ] && [ "$CSEEN" = true ]; then
   r1="$r1${r1:+  }$(fg "$MUTED")${ICACHE}cold$R"
 fi
 if [ -n "$r1" ] && [ "$WIDE" = 1 ]; then
-  pad=$(( COLS - 6 - $(vislen "$l1") - $(vislen "$r1") ))
+  pad=$(( COLS - 6 - BUDW - $(vislen "$l1") - $(vislen "$r1") ))
   [ $pad -ge 2 ] && l1="$l1$(printf '%*s' $pad '')$r1"
 fi
 
@@ -1563,17 +1575,35 @@ l2="$l2  $(fg "$SURFACE2")│$R  $(fg "$YELLOW")\$$(printf '%.2f' "${COST:-0}" 2
 l2="$l2  $(fg "$GREEN")+$ADDED$R $(fg "$RED")-$REMOVED$R"
 mins=$(( ${DUR%.*} / 60000 )); if [ $mins -ge 60 ]; then el="$((mins/60))h$((mins%60))m"; else el="${mins}m"; fi
 l2="$l2  $(fg "$MUTED")$ICLK$el$R"
+lim=""
 if [ -n "$H5" ]; then
   p5=$(printf '%.0f' "$H5" 2>/dev/null || echo 0); r5=$(until_ts "$H5R")
-  l2="$l2  $(fg "$SURFACE2")│$R  $(fg "$MUTED")5h$R $(fg "$(lvl "$p5")")$p5%$R${r5:+ $(fg "$MUTED")↻ $r5$R}"
+  lim="$(fg "$MUTED")5h$R $(fg "$(lvl "$p5")")$p5%$R${r5:+ $(fg "$MUTED")↻ $r5$R}"
 fi
 if [ -n "$D7" ] && [ "$WIDE" = 1 ]; then
   p7=$(printf '%.0f' "$D7" 2>/dev/null || echo 0)
-  l2="$l2  $(fg "$MUTED")7d$R $(fg "$(lvl "$p7")")$p7%$R"
+  lim="$lim${lim:+  }$(fg "$MUTED")7d$R $(fg "$(lvl "$p7")")$p7%$R"
 fi
-[ -n "$EFFORT" ] && l2="$l2  $(fg "$MAGENTA")◆ $EFFORT$R"
+[ -n "$EFFORT" ] && lim="$lim${lim:+  }$(fg "$MAGENTA")◆ $EFFORT$R"
 
-printf '%s\n%s' "$l1" "$l2"
+if [ "$BUDDY" = 0 ]; then
+  [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
+  printf '%s\n%s' "$l1" "$l2"; exit 0
+fi
+
+# ── Clawd, Claude Code's mascot, sits beside the status line ──
+O=$(fg '#d77757'); frame=$(( $(date +%s) % 2 ))
+c1=" $O▐▛███▜▌$R "; c2="$O▝▜█████▛▘$R"; c3="$O  ▘▘ ▝▝  $R"; lbl=""
+case "$CSTATE" in
+  working) [ $frame = 1 ] && c3="$O  ▝▝ ▘▘  $R"           # legs step while he works
+           spark="✻"; [ $frame = 1 ] && spark="✶"; lbl="$(fg "$ACCENT2")$spark working$R" ;;
+  waiting) c1="$O▐▟▛███▜▙▌$R"; c2="$O ▐█████▌ $R"          # arms up: he needs you
+           lbl="$(fg "$YELLOW")$B◆ needs you$R" ;;
+  done)    lbl="$(fg "$GREEN")✓ done$R" ;;
+esac
+[ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
+l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
+printf '%s  %s\n%s  %s\n%s  %s' "$c1" "$l1" "$c2" "$l2" "$c3" "$l3"
 EOF
   chmod +x "$STATUSLINE"
 }
@@ -1583,7 +1613,14 @@ write_claude_hook() { # Claude activity → tmux window badge (✻ working · �
   cat > "$CLAUDE_HOOK" <<'EOF'
 #!/usr/bin/env bash
 # glowup: mirror Claude Code's state onto its tmux window (read by glowup's tmux theme)
-state=${1:-}; cat >/dev/null 2>&1
+state=${1:-}; input=$(cat 2>/dev/null)
+sid=$(printf '%s' "$input" | sed -n 's/.*"session_id" *: *"\([A-Za-z0-9_-]*\)".*/\1/p' | head -1)
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/glowup/claude"
+if [ -n "$sid" ]; then   # read by the status line so Clawd can react
+  mkdir -p "$dir"
+  if [ "$state" = clear ]; then rm -f "$dir/$sid"; else printf '%s' "$state" > "$dir/$sid"; fi
+  find "$dir" -type f -mtime +2 -delete 2>/dev/null
+fi
 [ -n "${TMUX:-}" ] && [ -n "${TMUX_PANE:-}" ] && command -v tmux >/dev/null 2>&1 || exit 0
 if [ "$state" = clear ]; then tmux set-option -wqu -t "$TMUX_PANE" @claude 2>/dev/null
 else tmux set-option -wq -t "$TMUX_PANE" @claude "$state" 2>/dev/null; fi
@@ -1637,7 +1674,7 @@ ours_verbs = lambda v: isinstance(v, dict) and v.get("verbs") in (verbs, old_ver
 ours_tips = lambda v: isinstance(v, dict) and v.get("label") == "glowup"
 if mode == "apply":
     d["theme"] = theme
-    d["statusLine"] = {"type": "command", "command": cmd, "padding": 0, "refreshInterval": 30, "hideVimModeIndicator": True}
+    d["statusLine"] = {"type": "command", "command": cmd, "padding": 0, "refreshInterval": 2, "hideVimModeIndicator": True}
     if "spinnerVerbs" not in d or ours_verbs(d["spinnerVerbs"]):
         d["spinnerVerbs"] = {"mode": "append", "verbs": verbs}
     if "spinnerTipsOverride" not in d or ours_tips(d["spinnerTipsOverride"]):
@@ -1844,6 +1881,7 @@ usage:
   glowup list                    list themes
   glowup preview NAME            preview a theme
   glowup font                    install JetBrainsMono Nerd Font
+  glowup buddy [on|off]          Clawd beside the Claude Code status line
   glowup doctor                  check your setup
   glowup uninstall [-y]          remove glowup's changes (keeps installed tools)
 
@@ -1864,6 +1902,11 @@ case "${1:-}" in
   uninstall) case "${2:-}" in -y|--yes) ASSUME_YES=1 ;; esac; uninstall ;;
   -h|--help|help) usage ;;
   -v|--version) echo "glowup $VERSION" ;;
+  buddy) case "${2:-}" in
+           off) mkdir -p "$GDIR"; : > "$GDIR/buddy-off"; ok "Clawd is off (glowup buddy on to bring him back)" ;;
+           on|"") rm -f "$GDIR/buddy-off"; ok "Clawd sits next to your status line" ;;
+           *) usage; exit 1 ;;
+         esac ;;
   "") if [ -f "$STATE" ]; then cmd_theme ""; else cmd_install; fi ;;
   *) usage; exit 1 ;;
 esac
