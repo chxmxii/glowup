@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.5.0"
+VERSION="2.6.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1505,19 +1505,26 @@ BUDW=0; [ "$BUDDY" = 1 ] && [ "$BUDPOS" = side ] && BUDW=11
 # ── git ──
 dir=${DIR/#$HOME/\~}; base=${dir##*/}; parent=${dir%/*}; parent=${parent##*/}
 if [ "$dir" != "$base" ] && [ -n "$parent" ]; then short="$parent/$base"; else short="$dir"; fi
-branch=$(git -C "$DIR" --no-optional-locks branch --show-current 2>/dev/null)
-[ -z "$branch" ] && branch=$(git -C "$DIR" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
-gitinfo=""
-if [ -n "$branch" ]; then
-  counts=$(git -C "$DIR" --no-optional-locks status --porcelain 2>/dev/null | awk '
-    /^\?\?/ {u++; next} { if (substr($0,1,1)!=" ") s++; if (substr($0,2,1)!=" ") m++ }
-    END { printf "%d %d %d", s, m, u }')
-  set -- $counts
-  [ "${1:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$GREEN")+$1"
-  [ "${2:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$YELLOW")~$2"
-  [ "${3:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$MUTED")?$3"
-  ab=$(git -C "$DIR" --no-optional-locks rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)
-  if [ -n "$ab" ]; then set -- $ab; [ "$2" -gt 0 ] && gitinfo="$gitinfo $(fg "$CYAN")↑$2"; [ "$1" -gt 0 ] && gitinfo="$gitinfo $(fg "$ORANGE")↓$1"; fi
+mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || echo 0; }
+NOW=$(date +%s)
+gkey=$(printf '%s' "$DIR" | cksum | cut -d' ' -f1); gcf="$GCACHE/git-$gkey"
+if [ -f "$gcf" ] && [ $(( NOW - $(mtime "$gcf") )) -lt 3 ]; then . "$gcf"
+else
+  branch=$(git -C "$DIR" --no-optional-locks branch --show-current 2>/dev/null)
+  [ -z "$branch" ] && branch=$(git -C "$DIR" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
+  gitinfo=""
+  if [ -n "$branch" ]; then
+    counts=$(git -C "$DIR" --no-optional-locks status --porcelain 2>/dev/null | awk '
+      /^\?\?/ {u++; next} { if (substr($0,1,1)!=" ") s++; if (substr($0,2,1)!=" ") m++ }
+      END { printf "%d %d %d", s, m, u }')
+    set -- $counts
+    [ "${1:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$GREEN")+$1"
+    [ "${2:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$YELLOW")~$2"
+    [ "${3:-0}" -gt 0 ] && gitinfo="$gitinfo $(fg "$MUTED")?$3"
+    ab=$(git -C "$DIR" --no-optional-locks rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)
+    if [ -n "$ab" ]; then set -- $ab; [ "$2" -gt 0 ] && gitinfo="$gitinfo $(fg "$CYAN")↑$2"; [ "$1" -gt 0 ] && gitinfo="$gitinfo $(fg "$ORANGE")↓$1"; fi
+  fi
+  mkdir -p "$GCACHE" 2>/dev/null && { printf 'branch=%q\n' "$branch"; printf 'gitinfo=%q\n' "$gitinfo"; } > "$gcf.$$" 2>/dev/null && mv -f "$gcf.$$" "$gcf"
 fi
 
 # ── row 1 (left) ──
@@ -1591,14 +1598,27 @@ if [ "$BUDDY" = 0 ]; then
 fi
 
 # ── Clawd, Claude Code's mascot, sits beside the status line ──
-O=$(fg '#d77757'); frame=$(( $(date +%s) % 2 ))
-c1=" $O▐▛███▜▌$R "; c2="$O▝▜█████▛▘$R"; c3="$O  ▘▘ ▝▝  $R"; lbl=""
+# The status line redraws every second; each redraw picks a frame from the clock.
+O=$(fg '#d77757'); t=$NOW
+EYES=" $O▐▛███▜▌$R "; BLINK=" $O▐█████▌$R "; ARMS="$O▝▜█████▛▘$R"
+UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"                 # arms raised
+FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
+c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
+since=999; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && since=$(( t - $(mtime "$GCACHE/$SID") ))
+idle() {   # blink every 5s, a little hop every 13s
+  [ $((t % 5)) = 0 ] && c1=$BLINK
+  [ $((t % 13)) = 7 ] && { c3=$TUCK; c1=$EYES; }
+}
 case "$CSTATE" in
-  working) [ $frame = 1 ] && c3="$O  ▝▝ ▘▘  $R"           # legs step while he works
-           spark="✻"; [ $frame = 1 ] && spark="✶"; lbl="$(fg "$ACCENT2")$spark working$R" ;;
-  waiting) c1="$O▐▟▛███▜▙▌$R"; c2="$O ▐█████▌ $R"          # arms up: he needs you
+  working) [ $((t % 2)) = 1 ] && c3=$STEP                    # marching
+           [ $((t % 6)) = 0 ] && c1=$BLINK
+           set -- ✻ ✶ ✷ ✸; shift $((t % 4)); lbl="$(fg "$ACCENT2")$1 working$R" ;;
+  waiting) [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; }       # waving at you
            lbl="$(fg "$YELLOW")$B◆ needs you$R" ;;
-  done)    lbl="$(fg "$GREEN")✓ done$R" ;;
+  done)    if [ "$since" -lt 6 ]; then [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; c3=$TUCK; }   # little celebration
+           else idle; fi
+           lbl="$(fg "$GREEN")✓ done$R" ;;
+  *)       idle ;;
 esac
 [ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
 if [ "$BUDPOS" = side ]; then
@@ -1680,7 +1700,7 @@ if mode == "apply":
     # respect an animated plugin theme picked in /theme (hacker-terminal / theme-pack)
     if not str(d.get("theme", "")).startswith(("custom:theme-pack:", "custom:hacker-terminal:")):
         d["theme"] = theme
-    d["statusLine"] = {"type": "command", "command": cmd, "padding": 0, "refreshInterval": 2, "hideVimModeIndicator": True}
+    d["statusLine"] = {"type": "command", "command": cmd, "padding": 0, "refreshInterval": 1, "hideVimModeIndicator": True}
     if "spinnerVerbs" not in d or ours_verbs(d["spinnerVerbs"]):
         d["spinnerVerbs"] = {"mode": "append", "verbs": verbs}
     if "spinnerTipsOverride" not in d or ours_tips(d["spinnerTipsOverride"]):
