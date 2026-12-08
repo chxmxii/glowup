@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="334" viewBox="0 0 760 334" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.2">
-<rect x="8" y="8" width="744" height="318" rx="12" fill="#191724" stroke="#26233a" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="786" height="374" viewBox="0 0 786 374" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.2">
+<rect x="8" y="8" width="770" height="358" rx="12" fill="#191724" stroke="#26233a" stroke-width="1.2"/>
 <circle cx="26" cy="24" r="5.5" fill="#ff5f57"/><circle cx="44" cy="24" r="5.5" fill="#febc2e"/><circle cx="62" cy="24" r="5.5" fill="#28c840"/>
-<text x="380.0" y="28" fill="#6e6a86" text-anchor="middle" font-size="12.5" opacity="0.85">glowup · Rosé Pine</text>
+<text x="393.0" y="28" fill="#6e6a86" text-anchor="middle" font-size="12.5" opacity="0.85">glowup · Rosé Pine</text>
 <rect x="47.2" y="46.0" width="26.4" height="20" fill="#191724"/>
 <rect x="73.0" y="46.0" width="26.4" height="20" fill="#1f1d2e"/>
 <rect x="98.8" y="46.0" width="26.4" height="20" fill="#26233a"/>
@@ -159,21 +159,14 @@
 <text x="223.5" y="240.4" fill="#6e6a86" text-anchor="middle">i</text>
 <text x="232.1" y="240.4" fill="#6e6a86" text-anchor="middle">n</text>
 <text x="240.7" y="240.4" fill="#6e6a86" text-anchor="middle">e</text>
-<rect x="150.4" y="246.0" width="69.4" height="20" fill="#ebbcba"/>
-<rect x="227.8" y="246.0" width="103.8" height="20" fill="#1f1d2e"/>
-<rect x="339.6" y="246.0" width="146.8" height="20" fill="#26233a"/>
-<rect x="51.50" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="51.50" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="60.10" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="55.80" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="60.10" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="64.40" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="68.70" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="64.40" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="68.70" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="73.00" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="77.30" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="73.00" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="77.30" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="81.60" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="85.90" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="81.60" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
@@ -184,58 +177,17 @@
 <rect x="94.50" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="98.80" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="103.10" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="98.80" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="103.10" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="107.40" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="107.40" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="111.70" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="111.70" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="116.00" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="116.00" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<path d="M150.4,246.0 a8.6,10.0 0 0 0 0,20 z" fill="#ebbcba"/>
-<text x="163.3" y="260.4" fill="#191724" font-weight="700" text-anchor="middle">✻</text>
-<text x="180.5" y="260.4" fill="#191724" font-weight="700" text-anchor="middle">O</text>
-<text x="189.1" y="260.4" fill="#191724" font-weight="700" text-anchor="middle">p</text>
-<text x="197.7" y="260.4" fill="#191724" font-weight="700" text-anchor="middle">u</text>
-<text x="206.3" y="260.4" fill="#191724" font-weight="700" text-anchor="middle">s</text>
-<rect x="219.2" y="246.0" width="9.2" height="20" fill="#1f1d2e"/>
-<path d="M219.2,246.0 a8.6,10.0 0 0 1 0,20 z" fill="#ebbcba"/>
-<text x="240.7" y="260.4" fill="#e0def4" text-anchor="middle">▸</text>
-<text x="257.9" y="260.4" fill="#e0def4" text-anchor="middle">c</text>
-<text x="266.5" y="260.4" fill="#e0def4" text-anchor="middle">o</text>
-<text x="275.1" y="260.4" fill="#e0def4" text-anchor="middle">d</text>
-<text x="283.7" y="260.4" fill="#e0def4" text-anchor="middle">e</text>
-<text x="292.3" y="260.4" fill="#e0def4" text-anchor="middle">/</text>
-<text x="300.9" y="260.4" fill="#e0def4" text-anchor="middle">a</text>
-<text x="309.5" y="260.4" fill="#e0def4" text-anchor="middle">p</text>
-<text x="318.1" y="260.4" fill="#e0def4" text-anchor="middle">p</text>
-<rect x="331.0" y="246.0" width="9.2" height="20" fill="#26233a"/>
-<path d="M331.0,246.0 a8.6,10.0 0 0 1 0,20 z" fill="#1f1d2e"/>
-<text x="352.5" y="260.4" fill="#c4a7e7" text-anchor="middle">⎇</text>
-<text x="369.7" y="260.4" fill="#c4a7e7" text-anchor="middle">m</text>
-<text x="378.3" y="260.4" fill="#c4a7e7" text-anchor="middle">a</text>
-<text x="386.9" y="260.4" fill="#c4a7e7" text-anchor="middle">i</text>
-<text x="395.5" y="260.4" fill="#c4a7e7" text-anchor="middle">n</text>
-<text x="412.7" y="260.4" fill="#9ccfd8" text-anchor="middle">+</text>
-<text x="421.3" y="260.4" fill="#9ccfd8" text-anchor="middle">2</text>
-<text x="438.5" y="260.4" fill="#f6c177" text-anchor="middle">~</text>
-<text x="447.1" y="260.4" fill="#f6c177" text-anchor="middle">1</text>
-<text x="464.3" y="260.4" fill="#9ccfd8" text-anchor="middle">↑</text>
-<text x="472.9" y="260.4" fill="#9ccfd8" text-anchor="middle">3</text>
-<path d="M485.8,246.0 a8.6,10.0 0 0 1 0,20 z" fill="#26233a"/>
-<text x="524.5" y="260.4" fill="#9ccfd8" text-anchor="middle">#</text>
-<text x="533.1" y="260.4" fill="#9ccfd8" text-anchor="middle">7</text>
-<text x="550.3" y="260.4" fill="#9ccfd8" text-anchor="middle">a</text>
-<text x="558.9" y="260.4" fill="#9ccfd8" text-anchor="middle">p</text>
-<text x="567.5" y="260.4" fill="#9ccfd8" text-anchor="middle">p</text>
-<text x="576.1" y="260.4" fill="#9ccfd8" text-anchor="middle">r</text>
-<text x="584.7" y="260.4" fill="#9ccfd8" text-anchor="middle">o</text>
-<text x="593.3" y="260.4" fill="#9ccfd8" text-anchor="middle">v</text>
-<text x="601.9" y="260.4" fill="#9ccfd8" text-anchor="middle">e</text>
-<text x="610.5" y="260.4" fill="#9ccfd8" text-anchor="middle">d</text>
-<rect x="60.10" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="60.10" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="64.40" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="120.30" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="124.60" y="246.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="124.60" y="256.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="68.70" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="64.40" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="68.70" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="73.00" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="77.30" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
@@ -254,78 +206,126 @@
 <rect x="98.80" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="103.10" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="107.40" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="111.70" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="107.40" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="141.8" y="272.5" width="9.0" height="7" fill="#9ccfd8"/>
-<rect x="150.4" y="272.5" width="9.0" height="7" fill="#a8cdca"/>
-<rect x="159.0" y="272.5" width="9.0" height="7" fill="#b7caba"/>
-<rect x="167.6" y="272.5" width="9.0" height="7" fill="#c5c8ab"/>
-<rect x="176.2" y="272.5" width="9.0" height="7" fill="#d2c69d"/>
-<rect x="184.8" y="272.5" width="9.0" height="7" fill="#e0c48e"/>
-<rect x="193.4" y="272.5" width="9.0" height="7" fill="#eec27e"/>
-<rect x="202.0" y="272.5" width="9.0" height="7" fill="#f5bc78"/>
-<rect x="210.6" y="272.5" width="9.0" height="7" fill="#f3ae7c"/>
-<rect x="219.2" y="272.5" width="9.0" height="7" fill="#26233a"/>
-<rect x="227.8" y="272.5" width="9.0" height="7" fill="#26233a"/>
-<rect x="236.4" y="272.5" width="9.0" height="7" fill="#26233a"/>
-<rect x="245.0" y="272.5" width="9.0" height="7" fill="#26233a"/>
-<rect x="253.6" y="272.5" width="9.0" height="7" fill="#26233a"/>
-<text x="275.1" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">6</text>
-<text x="283.7" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">4</text>
-<text x="292.3" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">%</text>
-<text x="309.5" y="280.4" fill="#6e6a86" text-anchor="middle">1</text>
-<text x="318.1" y="280.4" fill="#6e6a86" text-anchor="middle">2</text>
-<text x="326.7" y="280.4" fill="#6e6a86" text-anchor="middle">8</text>
-<text x="335.3" y="280.4" fill="#6e6a86" text-anchor="middle">k</text>
-<text x="343.9" y="280.4" fill="#6e6a86" text-anchor="middle">/</text>
-<text x="352.5" y="280.4" fill="#6e6a86" text-anchor="middle">2</text>
-<text x="361.1" y="280.4" fill="#6e6a86" text-anchor="middle">0</text>
-<text x="369.7" y="280.4" fill="#6e6a86" text-anchor="middle">0</text>
-<text x="378.3" y="280.4" fill="#6e6a86" text-anchor="middle">k</text>
-<text x="404.1" y="280.4" fill="#26233a" text-anchor="middle">│</text>
-<text x="429.9" y="280.4" fill="#f6c177" text-anchor="middle">$</text>
-<text x="438.5" y="280.4" fill="#f6c177" text-anchor="middle">1</text>
-<text x="447.1" y="280.4" fill="#f6c177" text-anchor="middle">.</text>
-<text x="455.7" y="280.4" fill="#f6c177" text-anchor="middle">8</text>
-<text x="464.3" y="280.4" fill="#f6c177" text-anchor="middle">4</text>
-<text x="490.1" y="280.4" fill="#9ccfd8" text-anchor="middle">+</text>
-<text x="498.7" y="280.4" fill="#9ccfd8" text-anchor="middle">3</text>
-<text x="507.3" y="280.4" fill="#9ccfd8" text-anchor="middle">4</text>
-<text x="515.9" y="280.4" fill="#9ccfd8" text-anchor="middle">2</text>
-<text x="533.1" y="280.4" fill="#eb6f92" text-anchor="middle">-</text>
-<text x="541.7" y="280.4" fill="#eb6f92" text-anchor="middle">2</text>
-<text x="550.3" y="280.4" fill="#eb6f92" text-anchor="middle">7</text>
-<text x="576.1" y="280.4" fill="#6e6a86" text-anchor="middle">◷</text>
-<text x="593.3" y="280.4" fill="#6e6a86" text-anchor="middle">5</text>
-<text x="601.9" y="280.4" fill="#6e6a86" text-anchor="middle">2</text>
-<text x="610.5" y="280.4" fill="#6e6a86" text-anchor="middle">m</text>
-<rect x="64.40" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="111.70" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="116.00" y="266.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="116.00" y="276.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<text x="154.7" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">◆</text>
+<text x="171.9" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">n</text>
+<text x="180.5" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">e</text>
+<text x="189.1" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">e</text>
+<text x="197.7" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">d</text>
+<text x="206.3" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">s</text>
+<text x="223.5" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">y</text>
+<text x="232.1" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">o</text>
+<text x="240.7" y="280.4" fill="#f6c177" font-weight="700" text-anchor="middle">u</text>
 <rect x="73.00" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<rect x="94.50" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="81.60" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
 <rect x="103.10" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
-<text x="146.1" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">◆</text>
-<text x="163.3" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">n</text>
-<text x="171.9" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">e</text>
-<text x="180.5" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">e</text>
-<text x="189.1" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">d</text>
-<text x="197.7" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">s</text>
-<text x="214.9" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">y</text>
-<text x="223.5" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">o</text>
-<text x="232.1" y="300.4" fill="#f6c177" font-weight="700" text-anchor="middle">u</text>
-<text x="257.9" y="300.4" fill="#26233a" text-anchor="middle">│</text>
-<text x="283.7" y="300.4" fill="#6e6a86" text-anchor="middle">5</text>
-<text x="292.3" y="300.4" fill="#6e6a86" text-anchor="middle">h</text>
-<text x="309.5" y="300.4" fill="#9ccfd8" text-anchor="middle">2</text>
-<text x="318.1" y="300.4" fill="#9ccfd8" text-anchor="middle">3</text>
-<text x="326.7" y="300.4" fill="#9ccfd8" text-anchor="middle">%</text>
-<text x="343.9" y="300.4" fill="#6e6a86" text-anchor="middle">↻</text>
-<text x="361.1" y="300.4" fill="#6e6a86" text-anchor="middle">2</text>
-<text x="369.7" y="300.4" fill="#6e6a86" text-anchor="middle">h</text>
-<text x="378.3" y="300.4" fill="#6e6a86" text-anchor="middle">1</text>
-<text x="386.9" y="300.4" fill="#6e6a86" text-anchor="middle">0</text>
-<text x="395.5" y="300.4" fill="#6e6a86" text-anchor="middle">m</text>
-<text x="421.3" y="300.4" fill="#c4a7e7" text-anchor="middle">◆</text>
-<text x="438.5" y="300.4" fill="#c4a7e7" text-anchor="middle">h</text>
-<text x="447.1" y="300.4" fill="#c4a7e7" text-anchor="middle">i</text>
-<text x="455.7" y="300.4" fill="#c4a7e7" text-anchor="middle">g</text>
-<text x="464.3" y="300.4" fill="#c4a7e7" text-anchor="middle">h</text>
+<rect x="111.70" y="286.00" width="4.80" height="10.50" fill="#d77757" shape-rendering="crispEdges"/>
+<rect x="55.8" y="306.0" width="69.4" height="20" fill="#ebbcba"/>
+<rect x="133.2" y="306.0" width="103.8" height="20" fill="#1f1d2e"/>
+<rect x="245.0" y="306.0" width="146.8" height="20" fill="#26233a"/>
+<path d="M55.8,306.0 a8.6,10.0 0 0 0 0,20 z" fill="#ebbcba"/>
+<text x="68.7" y="320.4" fill="#191724" font-weight="700" text-anchor="middle">✻</text>
+<text x="85.9" y="320.4" fill="#191724" font-weight="700" text-anchor="middle">O</text>
+<text x="94.5" y="320.4" fill="#191724" font-weight="700" text-anchor="middle">p</text>
+<text x="103.1" y="320.4" fill="#191724" font-weight="700" text-anchor="middle">u</text>
+<text x="111.7" y="320.4" fill="#191724" font-weight="700" text-anchor="middle">s</text>
+<rect x="124.6" y="306.0" width="9.2" height="20" fill="#1f1d2e"/>
+<path d="M124.6,306.0 a8.6,10.0 0 0 1 0,20 z" fill="#ebbcba"/>
+<text x="146.1" y="320.4" fill="#e0def4" text-anchor="middle">▸</text>
+<text x="163.3" y="320.4" fill="#e0def4" text-anchor="middle">c</text>
+<text x="171.9" y="320.4" fill="#e0def4" text-anchor="middle">o</text>
+<text x="180.5" y="320.4" fill="#e0def4" text-anchor="middle">d</text>
+<text x="189.1" y="320.4" fill="#e0def4" text-anchor="middle">e</text>
+<text x="197.7" y="320.4" fill="#e0def4" text-anchor="middle">/</text>
+<text x="206.3" y="320.4" fill="#e0def4" text-anchor="middle">a</text>
+<text x="214.9" y="320.4" fill="#e0def4" text-anchor="middle">p</text>
+<text x="223.5" y="320.4" fill="#e0def4" text-anchor="middle">p</text>
+<rect x="236.4" y="306.0" width="9.2" height="20" fill="#26233a"/>
+<path d="M236.4,306.0 a8.6,10.0 0 0 1 0,20 z" fill="#1f1d2e"/>
+<text x="257.9" y="320.4" fill="#c4a7e7" text-anchor="middle">⎇</text>
+<text x="275.1" y="320.4" fill="#c4a7e7" text-anchor="middle">m</text>
+<text x="283.7" y="320.4" fill="#c4a7e7" text-anchor="middle">a</text>
+<text x="292.3" y="320.4" fill="#c4a7e7" text-anchor="middle">i</text>
+<text x="300.9" y="320.4" fill="#c4a7e7" text-anchor="middle">n</text>
+<text x="318.1" y="320.4" fill="#9ccfd8" text-anchor="middle">+</text>
+<text x="326.7" y="320.4" fill="#9ccfd8" text-anchor="middle">2</text>
+<text x="343.9" y="320.4" fill="#f6c177" text-anchor="middle">~</text>
+<text x="352.5" y="320.4" fill="#f6c177" text-anchor="middle">1</text>
+<text x="369.7" y="320.4" fill="#9ccfd8" text-anchor="middle">↑</text>
+<text x="378.3" y="320.4" fill="#9ccfd8" text-anchor="middle">3</text>
+<path d="M391.2,306.0 a8.6,10.0 0 0 1 0,20 z" fill="#26233a"/>
+<text x="429.9" y="320.4" fill="#9ccfd8" text-anchor="middle">#</text>
+<text x="438.5" y="320.4" fill="#9ccfd8" text-anchor="middle">7</text>
+<text x="455.7" y="320.4" fill="#9ccfd8" text-anchor="middle">a</text>
+<text x="464.3" y="320.4" fill="#9ccfd8" text-anchor="middle">p</text>
+<text x="472.9" y="320.4" fill="#9ccfd8" text-anchor="middle">p</text>
+<text x="481.5" y="320.4" fill="#9ccfd8" text-anchor="middle">r</text>
+<text x="490.1" y="320.4" fill="#9ccfd8" text-anchor="middle">o</text>
+<text x="498.7" y="320.4" fill="#9ccfd8" text-anchor="middle">v</text>
+<text x="507.3" y="320.4" fill="#9ccfd8" text-anchor="middle">e</text>
+<text x="515.9" y="320.4" fill="#9ccfd8" text-anchor="middle">d</text>
+<rect x="47.2" y="332.5" width="9.0" height="7" fill="#9ccfd8"/>
+<rect x="55.8" y="332.5" width="9.0" height="7" fill="#a8cdca"/>
+<rect x="64.4" y="332.5" width="9.0" height="7" fill="#b7caba"/>
+<rect x="73.0" y="332.5" width="9.0" height="7" fill="#c5c8ab"/>
+<rect x="81.6" y="332.5" width="9.0" height="7" fill="#d2c69d"/>
+<rect x="90.2" y="332.5" width="9.0" height="7" fill="#e0c48e"/>
+<rect x="98.8" y="332.5" width="9.0" height="7" fill="#eec27e"/>
+<rect x="107.4" y="332.5" width="9.0" height="7" fill="#f5bc78"/>
+<rect x="116.0" y="332.5" width="9.0" height="7" fill="#f3ae7c"/>
+<rect x="124.6" y="332.5" width="9.0" height="7" fill="#26233a"/>
+<rect x="133.2" y="332.5" width="9.0" height="7" fill="#26233a"/>
+<rect x="141.8" y="332.5" width="9.0" height="7" fill="#26233a"/>
+<rect x="150.4" y="332.5" width="9.0" height="7" fill="#26233a"/>
+<rect x="159.0" y="332.5" width="9.0" height="7" fill="#26233a"/>
+<text x="180.5" y="340.4" fill="#f6c177" font-weight="700" text-anchor="middle">6</text>
+<text x="189.1" y="340.4" fill="#f6c177" font-weight="700" text-anchor="middle">4</text>
+<text x="197.7" y="340.4" fill="#f6c177" font-weight="700" text-anchor="middle">%</text>
+<text x="214.9" y="340.4" fill="#6e6a86" text-anchor="middle">1</text>
+<text x="223.5" y="340.4" fill="#6e6a86" text-anchor="middle">2</text>
+<text x="232.1" y="340.4" fill="#6e6a86" text-anchor="middle">8</text>
+<text x="240.7" y="340.4" fill="#6e6a86" text-anchor="middle">k</text>
+<text x="249.3" y="340.4" fill="#6e6a86" text-anchor="middle">/</text>
+<text x="257.9" y="340.4" fill="#6e6a86" text-anchor="middle">2</text>
+<text x="266.5" y="340.4" fill="#6e6a86" text-anchor="middle">0</text>
+<text x="275.1" y="340.4" fill="#6e6a86" text-anchor="middle">0</text>
+<text x="283.7" y="340.4" fill="#6e6a86" text-anchor="middle">k</text>
+<text x="309.5" y="340.4" fill="#26233a" text-anchor="middle">│</text>
+<text x="335.3" y="340.4" fill="#f6c177" text-anchor="middle">$</text>
+<text x="343.9" y="340.4" fill="#f6c177" text-anchor="middle">1</text>
+<text x="352.5" y="340.4" fill="#f6c177" text-anchor="middle">.</text>
+<text x="361.1" y="340.4" fill="#f6c177" text-anchor="middle">8</text>
+<text x="369.7" y="340.4" fill="#f6c177" text-anchor="middle">4</text>
+<text x="395.5" y="340.4" fill="#9ccfd8" text-anchor="middle">+</text>
+<text x="404.1" y="340.4" fill="#9ccfd8" text-anchor="middle">3</text>
+<text x="412.7" y="340.4" fill="#9ccfd8" text-anchor="middle">4</text>
+<text x="421.3" y="340.4" fill="#9ccfd8" text-anchor="middle">2</text>
+<text x="438.5" y="340.4" fill="#eb6f92" text-anchor="middle">-</text>
+<text x="447.1" y="340.4" fill="#eb6f92" text-anchor="middle">2</text>
+<text x="455.7" y="340.4" fill="#eb6f92" text-anchor="middle">7</text>
+<text x="481.5" y="340.4" fill="#6e6a86" text-anchor="middle">◷</text>
+<text x="498.7" y="340.4" fill="#6e6a86" text-anchor="middle">5</text>
+<text x="507.3" y="340.4" fill="#6e6a86" text-anchor="middle">2</text>
+<text x="515.9" y="340.4" fill="#6e6a86" text-anchor="middle">m</text>
+<text x="541.7" y="340.4" fill="#26233a" text-anchor="middle">│</text>
+<text x="567.5" y="340.4" fill="#6e6a86" text-anchor="middle">5</text>
+<text x="576.1" y="340.4" fill="#6e6a86" text-anchor="middle">h</text>
+<text x="593.3" y="340.4" fill="#9ccfd8" text-anchor="middle">2</text>
+<text x="601.9" y="340.4" fill="#9ccfd8" text-anchor="middle">3</text>
+<text x="610.5" y="340.4" fill="#9ccfd8" text-anchor="middle">%</text>
+<text x="627.7" y="340.4" fill="#6e6a86" text-anchor="middle">↻</text>
+<text x="644.9" y="340.4" fill="#6e6a86" text-anchor="middle">2</text>
+<text x="653.5" y="340.4" fill="#6e6a86" text-anchor="middle">h</text>
+<text x="662.1" y="340.4" fill="#6e6a86" text-anchor="middle">1</text>
+<text x="670.7" y="340.4" fill="#6e6a86" text-anchor="middle">0</text>
+<text x="679.3" y="340.4" fill="#6e6a86" text-anchor="middle">m</text>
+<text x="705.1" y="340.4" fill="#c4a7e7" text-anchor="middle">◆</text>
+<text x="722.3" y="340.4" fill="#c4a7e7" text-anchor="middle">h</text>
+<text x="730.9" y="340.4" fill="#c4a7e7" text-anchor="middle">i</text>
+<text x="739.5" y="340.4" fill="#c4a7e7" text-anchor="middle">g</text>
+<text x="748.1" y="340.4" fill="#c4a7e7" text-anchor="middle">h</text>
 </svg>

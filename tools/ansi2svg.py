@@ -144,10 +144,10 @@ def gallery(per_row=2):
     blocks = []
     for t in ts:
         p, lines = palette(t), preview(t)
-        pick = [lines[3], "", lines[6], "", lines[13], lines[14], lines[15]]   # swatches, tmux bar, Clawd + status line
+        pick = [lines[3], "", lines[6], "", lines[13], lines[14], lines[15], lines[16], lines[17]]   # swatches, tmux bar, Clawd on the status line
         blocks.append((p, pick))
     cols = max(len(SGR.sub("", OSC.sub("", l))) for _, b in blocks for l in b)
-    bw, bh, gap = int(cols * CW + 44), int(7 * LH + 62), 18
+    bw, bh, gap = int(cols * CW + 44), int(9 * LH + 62), 18
     rows = (len(blocks) + per_row - 1) // per_row
     W, H = per_row * bw + (per_row + 1) * gap, rows * bh + (rows + 1) * gap
     body = []

@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.2.0"
+VERSION="2.3.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -239,7 +239,7 @@ preview() {
   printf '  %s❯%s %sgit%s %scommit%s %s"ship it"%s\n' "$(fgc "$GREEN")$B" "$R" "$(fgc "$BLUE")" "$R" "$(fgc "$FG")" "$R" "$(fgc "$GREEN")" "$R"
   printf '\n  %sclaude code status line%s\n  ' "$(fgc "$MUTED")" "$R"
   local O; O=$(fgc '#d77757')
-  printf '%s▐▟▛███▜▙▌%s  ' "$O" "$R"
+  printf ' %s▐▟▛███▜▙▌%s\n   %s ▐█████▌ %s  %s◆ needs you%s\n   %s  ▘▘ ▝▝  %s\n  ' "$O" "$R" "$O" "$R" "$(fgc "$YELLOW")$B" "$R" "$O" "$R"
   printf '%s%s%s%s ✻ Opus %s%s%s%s %s code/app %s%s %s main %s+2 %s~1 %s↑3 %s%s%s  %s%s #7 approved%s\n  ' \
     "$(fgc "$ACCENT")" "$RL" "$(bgc "$ACCENT")$(fgc "$BG")" "$B" "$R" "$(fgc "$ACCENT")$(bgc "$SURFACE")" "$RR" "$(fgc "$FG")" "$I_DIR" \
     "$R$(fgc "$SURFACE")$(bgc "$SURFACE2")$RR" "$(fgc "$ACCENT2")" "$I_GIT" "$(fgc "$GREEN")" "$(fgc "$YELLOW")" "$(fgc "$CYAN")" "$R$(fgc "$SURFACE2")" "$RR" "$R" "$(fgc "$GREEN")" "" "$R"
@@ -250,12 +250,9 @@ preview() {
       bar="$bar$(fgc "$c")━"
     else bar="$bar$(fgc "$SURFACE2")━"; fi
   done
-  printf '%s ▐█████▌ %s  ' "$O" "$R"
-  printf '%s%s %s%s64%%%s %s128k/200k%s  %s│%s  %s$1.84%s  %s+342%s %s-27%s  %s%s 52m%s\n' \
+  printf '%s%s %s%s64%%%s %s128k/200k%s  %s│%s  %s$1.84%s  %s+342%s %s-27%s  %s%s 52m%s  %s│%s  %s5h%s %s23%%%s %s↻ 2h10m%s  %s◆ high%s\n\n' \
     "$bar" "$R" "$(fgc "$YELLOW")" "$B" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$YELLOW")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$RED")" "$R" \
-    "$(fgc "$MUTED")" "$I_CLOCK" "$R"
-  printf '  %s  ▘▘ ▝▝  %s  %s◆ needs you%s  %s│%s  %s5h%s %s23%%%s %s↻ 2h10m%s  %s◆ high%s\n\n' \
-    "$O" "$R" "$(fgc "$YELLOW")$B" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$MAGENTA")" "$R"
+    "$(fgc "$MUTED")" "$I_CLOCK" "$R" "$(fgc "$SURFACE2")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$GREEN")" "$R" "$(fgc "$MUTED")" "$R" "$(fgc "$MAGENTA")" "$R"
 }
 
 pick_theme() { # prints chosen theme on stdout
@@ -1500,8 +1497,9 @@ until_ts() { # epoch s/ms or ISO-8601 -> "2h10m"
 # ── Clawd state (written by glowup-hook.sh) ──
 GCFG="${XDG_CONFIG_HOME:-$HOME/.config}/glowup"; GCACHE="${XDG_CACHE_HOME:-$HOME/.cache}/glowup/claude"
 BUDDY=1; [ -f "$GCFG/buddy-off" ] && BUDDY=0
+BUDPOS=top; [ -f "$GCFG/buddy-pos" ] && BUDPOS=$(cat "$GCFG/buddy-pos" 2>/dev/null)   # top | side
 CSTATE=""; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && CSTATE=$(cat "$GCACHE/$SID" 2>/dev/null)
-BUDW=0; [ "$BUDDY" = 1 ] && BUDW=11
+BUDW=0; [ "$BUDDY" = 1 ] && [ "$BUDPOS" = side ] && BUDW=11
 
 # ── git ──
 dir=${DIR/#$HOME/\~}; base=${dir##*/}; parent=${dir%/*}; parent=${parent##*/}
@@ -1602,8 +1600,13 @@ case "$CSTATE" in
   done)    lbl="$(fg "$GREEN")✓ done$R" ;;
 esac
 [ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
-l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
-printf '%s  %s\n%s  %s\n%s  %s' "$c1" "$l1" "$c2" "$l2" "$c3" "$l3"
+if [ "$BUDPOS" = side ]; then
+  l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
+  printf '%s  %s\n%s  %s\n%s  %s' "$c1" "$l1" "$c2" "$l2" "$c3" "$l3"
+else   # top: Clawd stands on the status line, his mood beside him
+  [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
+  printf ' %s\n %s  %s\n %s\n%s\n%s' "$c1" "$c2" "$lbl" "$c3" "$l1" "$l2"
+fi
 EOF
   chmod +x "$STATUSLINE"
 }
@@ -1881,7 +1884,7 @@ usage:
   glowup list                    list themes
   glowup preview NAME            preview a theme
   glowup font                    install JetBrainsMono Nerd Font
-  glowup buddy [on|off]          Clawd beside the Claude Code status line
+  glowup buddy [top|side|off|on] Clawd on top of / beside the Claude Code status line
   glowup doctor                  check your setup
   glowup uninstall [-y]          remove glowup's changes (keeps installed tools)
 
@@ -1904,7 +1907,9 @@ case "${1:-}" in
   -v|--version) echo "glowup $VERSION" ;;
   buddy) case "${2:-}" in
            off) mkdir -p "$GDIR"; : > "$GDIR/buddy-off"; ok "Clawd is off (glowup buddy on to bring him back)" ;;
-           on|"") rm -f "$GDIR/buddy-off"; ok "Clawd sits next to your status line" ;;
+           on|"") rm -f "$GDIR/buddy-off"; ok "Clawd is back" ;;
+           top|side) mkdir -p "$GDIR"; rm -f "$GDIR/buddy-off"; printf '%s' "$2" > "$GDIR/buddy-pos"
+                     ok "Clawd sits $( [ "$2" = top ] && echo on top of || echo beside ) your status line" ;;
            *) usage; exit 1 ;;
          esac ;;
   "") if [ -f "$STATE" ]; then cmd_theme ""; else cmd_install; fi ;;
