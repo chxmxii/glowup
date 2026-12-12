@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.7.0"
+VERSION="2.8.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1602,7 +1602,11 @@ fi
 # Every row starts with $R: Claude Code trims leading spaces, which knocked his head out of line with his body.
 O=$(fg '#d77757'); t=$NOW
 EYES=" $O▐▛███▜▌$R "; BLINK=" $O▐█████▌$R "; ARMS="$O▝▜█████▛▘$R"
+LOOKL=" $O▐▜██▛█▌$R "; LOOKR=" $O▐█▜██▛▌$R "             # eyes shift half a cell left / right
 UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"                 # arms raised
+K="$(fg '#ff8fab')$(bg '#d77757')"                         # blush: a pink quarter-cell under each eye
+BLUSH="$O▝▜$K▘$R$O███$K▝$R$O▛▘$R"; UPBLUSH="$O ▐$K▘$R$O███$K▝$R$O▌ $R"
+PINK=$(fg '#ff8fab'); deco=""                            # deco floats beside his head: ♥ or z
 FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
 c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
 TRACK=14; [ "$BUDPOS" = side ] && TRACK=6; x=0; mv=0     # he walks along a track: 14 cells on top, 6 beside
@@ -1611,21 +1615,28 @@ walk() {   # walk $1: ping-pong across the track, legs alternating
   local p=$(( $1 % (2 * TRACK) ))
   if [ $p -lt $TRACK ]; then x=$p; mv=1; else x=$(( 2 * TRACK - p )); mv=-1; fi
   [ $((p % 2)) = 1 ] && c3=$STEP
+  if [ $mv = 1 ]; then c1=$LOOKR; else c1=$LOOKL; fi     # looks where he's going
 }
 hop() { c3=$TUCK; c1=$EYES; }                            # feet tucked: mid-jump
-idle() {   # blink every 5s, a hop every 13s, a stroll once a minute
-  [ $((t % 5)) = 0 ] && c1=$BLINK
+idle() {   # blink, look around, hop, a stroll once a minute; after 5 quiet minutes, a nap
+  if [ "$since" -ge 300 ] && [ "$since" != 999 ]; then
+    c1=$BLINK; set -- "ᶻ" "z" "Z"; shift $((t % 3)); deco="$(fg "$MUTED")$1$R"   # z… Z… floating up
+    [ $((t % 4)) = 0 ] && c3=$TUCK                        # little snore-wiggle
+    return
+  fi
+  case $((t % 11)) in 3) c1=$LOOKL ;; 4) c1=$LOOKR ;; 7) c1=$BLINK ;; esac
   if [ $((t % 60)) -lt $((2 * TRACK)) ]; then walk $((t % 60)); return; fi
-  [ $((t % 13)) = 7 ] && hop
+  [ $((t % 13)) = 9 ] && { hop; c2=$BLUSH; }
 }
 case "$CSTATE" in
   working) walk "$t"                                       # marching back and forth
-           [ $((t % 6)) = 0 ] && c1=$BLINK
+           [ $((t % 7)) = 0 ] && c1=$BLINK
            set -- ✻ ✶ ✷ ✸; shift $((t % 4)); lbl="$(fg "$ACCENT2")$1 working$R" ;;
-  waiting) if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UP2; else hop; fi   # hopping and waving at you
+  waiting) if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UPBLUSH; else hop; c2=$BLUSH; fi   # blushing, hopping, waving at you
            lbl="$(fg "$YELLOW")$B◆ needs you$R" ;;
   done)    if [ "$since" -lt 8 ]; then                     # victory jumps
-             [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; c3=$TUCK; }
+             if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UPBLUSH; c3=$TUCK; else c1=$BLINK; c2=$BLUSH; fi   # jump, then a happy squint
+             deco="$PINK♥$R"
            else idle; fi
            lbl="$(fg "$GREEN")✓ done$R" ;;
   *)       idle ;;
@@ -1635,12 +1646,13 @@ L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp  
 D="$(fg "$MUTED")∙$R"                                     # dust kicked up behind him
 [ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
 [ $mv = -1 ] && [ $x -lt $TRACK ] && RF="$D${Rp% }"
+H=$Rp; [ -n "$deco" ] && [ $((TRACK - x)) -ge 2 ] && H=" $deco${Rp:2}"   # ♥ / z beside his head
 if [ "$BUDPOS" = side ]; then
   l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
-  printf '%s  %s\n%s  %s\n%s  %s' "$R$L$c1$Rp" "$l1" "$R$L$c2$Rp" "$l2" "$R$LF$c3$RF" "$l3"
+  printf '%s  %s\n%s  %s\n%s  %s' "$R$L$c1$H" "$l1" "$R$L$c2$Rp" "$l2" "$R$LF$c3$RF" "$l3"
 else   # top: Clawd walks on the status line, his mood beside him
   [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
-  printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$Rp" "$R $L$c2$Rp  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
+  printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$H" "$R $L$c2$Rp  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
 fi
 EOF
   chmod +x "$STATUSLINE"
