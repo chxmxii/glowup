@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.10.1"
+VERSION="2.11.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1665,7 +1665,21 @@ case "$CSTATE" in
            lbl="$(fg "$GREEN")✓ done$R" ;;
   *)       idle ;;
 esac
-[ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
+if [ "${H5%.*}" -ge 100 ] 2>/dev/null; then              # 5h limit used up: dead, greyed out, soul drifting off
+  X="$(fg '#16161e')$(bg '#6c6f85')"; c1=" $O▐$X×$R$O███$X×$R$O▌$R "; c2=$ARMS; c3=$FEET; x=0; mv=0; deco2=""
+  [ $((t % 7)) = 0 ] && c3=$STEP                          # the odd twitch
+  GR=$(fg '#6c6f85'); c1=${c1//$O/$GR}; c2=${c2//$O/$GR}; c3=${c3//$O/$GR}
+  set -- " ˚" "  °" "   ∘" "    ·"; shift $((t % 4)); deco="$(fg "$MUTED")$1$R"; dw=$(( 2 + t % 4 ))
+  lbl="$(fg "$RED")$B✕ out of usage$R${r5:+ $(fg "$MUTED")↻ $r5$R}"
+elif [ "$pct" -ge 90 ]; then
+  lbl="$(fg "$RED")$B● context almost full$R"
+  case "$CSTATE" in working|waiting) ;; *)                 # idle: plugged in, recharging
+    c1=$BLINK; c2=$ARMS; c3=$TUCK; x=0; mv=0
+    set -- ▁ ▂ ▃ ▄ ▅ ▆ ▇ █; shift $((t % 8)); deco2="$(fg "$MUTED")╾$(fg "$GREEN")$1$R"
+    deco=" $(fg "$YELLOW")$( [ $((t % 2)) = 0 ] && echo ϟ || echo ' ')$R"; dw=2
+    lbl="$(fg "$YELLOW")$Bϟ recharging$R $(fg "$MUTED")$pct%$R" ;;
+  esac
+fi
 L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp   # pads keep the text beside him still
 D="$(fg "$MUTED")∙$R"                                     # dust kicked up behind him
 [ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
