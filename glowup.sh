@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.10.0"
+VERSION="2.10.1"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1639,12 +1639,12 @@ idle() {   # a different routine every 30s: stroll, dance, jumping jacks, wave, 
   fi
   case $((t % 11)) in 3) c1=$LOOKL ;; 4) c1=$LOOKR ;; 7) c1=$BLINK ;; esac
   [ $((t % 30)) -ge 20 ] && return                         # 10s rest between routines
-  case $(( (t / 30 * 7 + ${#SID}) % 6 )) in                # *7 shuffles the order a little
+  [ $((t / 30 % 2)) = 1 ] && { cool; return; }            # every other routine is a smoke break
+  case $(( (t / 60 * 7 + ${#SID}) % 5 )) in                # *7 shuffles the order a little
     0) walk $((t % 30)) ;;
     1) dance ;;
     2) [ $((t % 6)) -lt 4 ] && jacks ;;
     3) wave ;;
-    4) cool ;;
     *) [ $((t % 13)) = 9 ] && { hop; c2=$BLUSH; } ;;
   esac
 }
