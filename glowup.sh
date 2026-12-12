@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.6.1"
+VERSION="2.7.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1597,25 +1597,35 @@ if [ "$BUDDY" = 0 ]; then
   printf '%s\n%s' "$l1" "$l2"; exit 0
 fi
 
-# ── Clawd, Claude Code's mascot, sits beside the status line ──
+# ── Clawd, Claude Code's mascot, stands on (or beside) the status line ──
 # The status line redraws every second; each redraw picks a frame from the clock.
+# Every row starts with $R: Claude Code trims leading spaces, which knocked his head out of line with his body.
 O=$(fg '#d77757'); t=$NOW
 EYES=" $O▐▛███▜▌$R "; BLINK=" $O▐█████▌$R "; ARMS="$O▝▜█████▛▘$R"
 UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"                 # arms raised
 FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
 c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
+TRACK=14; x=0; mv=0                                      # top mode: he slides along a 14-cell track
 since=999; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && since=$(( t - $(mtime "$GCACHE/$SID") ))
-idle() {   # blink every 5s, a little hop every 13s
+walk() {   # walk $1: ping-pong across the track, legs alternating
+  local p=$(( $1 % (2 * TRACK) ))
+  if [ $p -lt $TRACK ]; then x=$p; mv=1; else x=$(( 2 * TRACK - p )); mv=-1; fi
+  [ $((p % 2)) = 1 ] && c3=$STEP
+}
+hop() { c3=$TUCK; c1=$EYES; }                            # feet tucked: mid-jump
+idle() {   # blink every 5s, a hop every 13s, a stroll once a minute
   [ $((t % 5)) = 0 ] && c1=$BLINK
-  [ $((t % 13)) = 7 ] && { c3=$TUCK; c1=$EYES; }
+  if [ $((t % 60)) -lt $((2 * TRACK)) ]; then walk $((t % 60)); return; fi
+  [ $((t % 13)) = 7 ] && hop
 }
 case "$CSTATE" in
-  working) [ $((t % 2)) = 1 ] && c3=$STEP                    # marching
+  working) walk "$t"                                       # marching back and forth
            [ $((t % 6)) = 0 ] && c1=$BLINK
            set -- ✻ ✶ ✷ ✸; shift $((t % 4)); lbl="$(fg "$ACCENT2")$1 working$R" ;;
-  waiting) [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; }       # waving at you
+  waiting) if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UP2; else hop; fi   # hopping and waving at you
            lbl="$(fg "$YELLOW")$B◆ needs you$R" ;;
-  done)    if [ "$since" -lt 6 ]; then [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; c3=$TUCK; }   # little celebration
+  done)    if [ "$since" -lt 8 ]; then                     # victory jumps
+             [ $((t % 2)) = 0 ] && { c1=$UP1; c2=$UP2; c3=$TUCK; }
            else idle; fi
            lbl="$(fg "$GREEN")✓ done$R" ;;
   *)       idle ;;
@@ -1623,10 +1633,14 @@ esac
 [ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
 if [ "$BUDPOS" = side ]; then
   l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
-  printf '%s  %s\n%s  %s\n%s  %s' "$c1" "$l1" "$c2" "$l2" "$c3" "$l3"
-else   # top: Clawd stands on the status line, his mood beside him
+  printf '%s%s  %s\n%s%s  %s\n%s%s  %s' "$R" "$c1" "$l1" "$R" "$c2" "$l2" "$R" "$c3" "$l3"
+else   # top: Clawd walks on the status line, his mood beside him
   [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
-  printf ' %s\n %s  %s\n %s\n%s\n%s' "$c1" "$c2" "$lbl" "$c3" "$l1" "$l2"
+  L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp
+  D="$(fg "$MUTED")∙$R"                                   # dust kicked up behind him
+  [ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
+  [ $mv = -1 ] && [ $x -lt $TRACK ] && RF="$D${Rp% }"
+  printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$Rp" "$R $L$c2$Rp  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
 fi
 EOF
   chmod +x "$STATUSLINE"
