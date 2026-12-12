@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.11.0"
+VERSION="2.11.1"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1608,8 +1608,15 @@ LUP1="$O▐▟▛███▜▌$R "; LUP2="$O ▐█████▛▘$R"; RUP1
 K="$(fg '#ff8fab')$(bg '#d77757')"                         # blush: a pink quarter-cell under each eye
 BLUSH="$O▝▜$K▘$R$O███$K▝$R$O▛▘$R"; UPBLUSH="$O ▐$K▘$R$O███$K▝$R$O▌ $R"
 PINK=$(fg '#ff8fab'); deco=""; dw=2; deco2=""             # deco ($dw cells) floats beside his head, deco2 beside his arms
-G="$(fg '#d77757')$(bg '#16161e')"; GL="$(fg '#d77757')$(bg '#5a5f7a')"   # sunglasses: dark lower half of the eye row
-SHADES=" $O▐$G▀▀▀▀▀$R$O▌$R "; SHINE=" $O▐$G▀$GL▀$G▀▀▀$R$O▌$R "
+shades() {   # $1: ▀ = over his eyes, ▄ = up on his forehead; $2: lens cell (2,3,5,6) catching a glint
+  local s=" $O▐" c b
+  for c in 2 3 4 5 6; do
+    case $c in 2|5) b='#4a4f86' ;; 3|6) b='#262840' ;; *) b='#0e0e14' ;; esac   # tinted lens fading out · black bridge
+    [ "$c" = "${2:-}" ] && b='#a3a9e6'
+    s="$s$(fg '#d77757')$(bg "$b")$1"
+  done
+  c1="$s$R$O▌$R "
+}
 FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
 c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
 TRACK=14; [ "$BUDPOS" = side ] && TRACK=6; x=0; mv=0     # he walks along a track: 14 cells on top, 6 beside
@@ -1624,7 +1631,8 @@ hop() { c3=$TUCK; c1=$EYES; }                            # feet tucked: mid-jump
 dance() { x=$(( TRACK / 2 + (t % 4 == 1) - (t % 4 == 3) )); c3=$STEP   # shuffle side to side, arms swapping
   if [ $((t % 2)) = 0 ]; then c1=$LUP1; c2=$LUP2; else c1=$RUP1; c2=$RUP2; c3=$FEET; fi; }
 cool() {   # sunglasses on, cigarette in hand, smoke curling up
-  c1=$SHADES; [ $((t % 5)) = 2 ] && c1=$SHINE             # a glint off the lenses
+  local g=""; case $((t % 10)) in 3) g=2 ;; 4) g=3 ;; 5) g=5 ;; 6) g=6 ;; esac   # a glint sweeps across
+  if [ $((t % 30)) = 0 ]; then shades ▄; else shades ▀ "$g"; fi   # first second: shades still on his forehead
   local ember='#ff6a3d'; [ $((t % 4)) = 0 ] && ember='#ffd166'   # glows on each drag
   deco2="$(fg '#e8e8e8')━$(fg "$ember")▪$R"
   set -- " ~   " "  ~  " "  °~ " " ˚  ~"; shift $((t % 4)); deco="$(fg "$MUTED")$1$R"; dw=5
