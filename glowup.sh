@@ -1500,7 +1500,7 @@ GCFG="${XDG_CONFIG_HOME:-$HOME/.config}/glowup"; GCACHE="${XDG_CACHE_HOME:-$HOME
 BUDDY=1; [ -f "$GCFG/buddy-off" ] && BUDDY=0
 BUDPOS=top; [ -f "$GCFG/buddy-pos" ] && BUDPOS=$(cat "$GCFG/buddy-pos" 2>/dev/null)   # top | side
 CSTATE=""; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && CSTATE=$(cat "$GCACHE/$SID" 2>/dev/null)
-BUDW=0; [ "$BUDDY" = 1 ] && [ "$BUDPOS" = side ] && BUDW=11
+BUDW=0; [ "$BUDDY" = 1 ] && [ "$BUDPOS" = side ] && BUDW=17   # 9-cell Clawd + 6-cell walk track + gap
 
 # ── git ──
 dir=${DIR/#$HOME/\~}; base=${dir##*/}; parent=${dir%/*}; parent=${parent##*/}
@@ -1605,7 +1605,7 @@ EYES=" $O▐▛███▜▌$R "; BLINK=" $O▐█████▌$R "; ARMS="$
 UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"                 # arms raised
 FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
 c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
-TRACK=14; x=0; mv=0                                      # top mode: he slides along a 14-cell track
+TRACK=14; [ "$BUDPOS" = side ] && TRACK=6; x=0; mv=0     # he walks along a track: 14 cells on top, 6 beside
 since=999; [ -n "$SID" ] && [ -f "$GCACHE/$SID" ] && since=$(( t - $(mtime "$GCACHE/$SID") ))
 walk() {   # walk $1: ping-pong across the track, legs alternating
   local p=$(( $1 % (2 * TRACK) ))
@@ -1631,15 +1631,15 @@ case "$CSTATE" in
   *)       idle ;;
 esac
 [ "$pct" -ge 90 ] && lbl="$(fg "$RED")$B● context almost full$R"
+L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp   # pads keep the text beside him still
+D="$(fg "$MUTED")∙$R"                                     # dust kicked up behind him
+[ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
+[ $mv = -1 ] && [ $x -lt $TRACK ] && RF="$D${Rp% }"
 if [ "$BUDPOS" = side ]; then
   l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
-  printf '%s%s  %s\n%s%s  %s\n%s%s  %s' "$R" "$c1" "$l1" "$R" "$c2" "$l2" "$R" "$c3" "$l3"
+  printf '%s  %s\n%s  %s\n%s  %s' "$R$L$c1$Rp" "$l1" "$R$L$c2$Rp" "$l2" "$R$LF$c3$RF" "$l3"
 else   # top: Clawd walks on the status line, his mood beside him
   [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
-  L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp
-  D="$(fg "$MUTED")∙$R"                                   # dust kicked up behind him
-  [ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
-  [ $mv = -1 ] && [ $x -lt $TRACK ] && RF="$D${Rp% }"
   printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$Rp" "$R $L$c2$Rp  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
 fi
 EOF
