@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.8.0"
+VERSION="2.9.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1604,6 +1604,7 @@ O=$(fg '#d77757'); t=$NOW
 EYES=" $O▐▛███▜▌$R "; BLINK=" $O▐█████▌$R "; ARMS="$O▝▜█████▛▘$R"
 LOOKL=" $O▐▜██▛█▌$R "; LOOKR=" $O▐█▜██▛▌$R "             # eyes shift half a cell left / right
 UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"                 # arms raised
+LUP1="$O▐▟▛███▜▌$R "; LUP2="$O ▐█████▛▘$R"; RUP1=" $O▐▛███▜▙▌$R"; RUP2="$O▝▜█████▌$R "   # one arm up: left / right
 K="$(fg '#ff8fab')$(bg '#d77757')"                         # blush: a pink quarter-cell under each eye
 BLUSH="$O▝▜$K▘$R$O███$K▝$R$O▛▘$R"; UPBLUSH="$O ▐$K▘$R$O███$K▝$R$O▌ $R"
 PINK=$(fg '#ff8fab'); deco=""                            # deco floats beside his head: ♥ or z
@@ -1618,18 +1619,32 @@ walk() {   # walk $1: ping-pong across the track, legs alternating
   if [ $mv = 1 ]; then c1=$LOOKR; else c1=$LOOKL; fi     # looks where he's going
 }
 hop() { c3=$TUCK; c1=$EYES; }                            # feet tucked: mid-jump
-idle() {   # blink, look around, hop, a stroll once a minute; after 5 quiet minutes, a nap
+dance() { x=$(( TRACK / 2 + (t % 4 == 1) - (t % 4 == 3) )); c3=$STEP   # shuffle side to side, arms swapping
+  if [ $((t % 2)) = 0 ]; then c1=$LUP1; c2=$LUP2; else c1=$RUP1; c2=$RUP2; c3=$FEET; fi; }
+jacks() { if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UP2; c3=$TUCK; fi; }   # jumping jacks
+wave() { [ $((t % 2)) = 0 ] && { c1=$RUP1; c2=$RUP2; }; [ $((t % 4)) = 0 ] && c2=$BLUSH; }
+idle() {   # a different routine every 30s: stroll, dance, jumping jacks, wave, or just looking around; naps after 5 quiet minutes
   if [ "$since" -ge 300 ] && [ "$since" != 999 ]; then
     c1=$BLINK; set -- "ᶻ" "z" "Z"; shift $((t % 3)); deco="$(fg "$MUTED")$1$R"   # z… Z… floating up
     [ $((t % 4)) = 0 ] && c3=$TUCK                        # little snore-wiggle
     return
   fi
   case $((t % 11)) in 3) c1=$LOOKL ;; 4) c1=$LOOKR ;; 7) c1=$BLINK ;; esac
-  if [ $((t % 60)) -lt $((2 * TRACK)) ]; then walk $((t % 60)); return; fi
-  [ $((t % 13)) = 9 ] && { hop; c2=$BLUSH; }
+  [ $((t % 30)) -ge 20 ] && return                         # 10s rest between routines
+  case $(( (t / 30 * 7 + ${#SID}) % 5 )) in                # *7 shuffles the order a little
+    0) walk $((t % 30)) ;;
+    1) dance ;;
+    2) [ $((t % 6)) -lt 4 ] && jacks ;;
+    3) wave ;;
+    *) [ $((t % 13)) = 9 ] && { hop; c2=$BLUSH; } ;;
+  esac
 }
 case "$CSTATE" in
-  working) walk "$t"                                       # marching back and forth
+  working) case $(( t / 20 % 3 )) in                      # switches gait every 20s
+             0) walk "$t" ;;                               # march
+             1) walk $((t * 2)); c3=$( [ $((t % 2)) = 0 ] && echo "$STEP" || echo "$FEET" ) ;;   # run: 2 cells a step
+             2) walk "$t"; [ $((t % 2)) = 0 ] && c3=$TUCK ;;   # skip along
+           esac
            [ $((t % 7)) = 0 ] && c1=$BLINK
            set -- ✻ ✶ ✷ ✸; shift $((t % 4)); lbl="$(fg "$ACCENT2")$1 working$R" ;;
   waiting) if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UPBLUSH; else hop; c2=$BLUSH; fi   # blushing, hopping, waving at you
