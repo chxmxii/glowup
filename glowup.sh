@@ -19,7 +19,7 @@
 
 set -u
 
-VERSION="2.9.0"
+VERSION="2.10.0"
 THEMES="catppuccin-mocha catppuccin-latte tokyo-night dracula gruvbox nord rose-pine rose-pine-dawn kanagawa synthwave everforest one-dark solarized-dark ayu-mirage github-dark monokai-pro"
 DEFAULT_THEME="catppuccin-mocha"
 TOOL_GROUPS_ALL="core cli dev cloud net gui"
@@ -1607,7 +1607,9 @@ UP1="$O▐▟▛███▜▙▌$R"; UP2="$O ▐█████▌ $R"        
 LUP1="$O▐▟▛███▜▌$R "; LUP2="$O ▐█████▛▘$R"; RUP1=" $O▐▛███▜▙▌$R"; RUP2="$O▝▜█████▌$R "   # one arm up: left / right
 K="$(fg '#ff8fab')$(bg '#d77757')"                         # blush: a pink quarter-cell under each eye
 BLUSH="$O▝▜$K▘$R$O███$K▝$R$O▛▘$R"; UPBLUSH="$O ▐$K▘$R$O███$K▝$R$O▌ $R"
-PINK=$(fg '#ff8fab'); deco=""                            # deco floats beside his head: ♥ or z
+PINK=$(fg '#ff8fab'); deco=""; dw=2; deco2=""             # deco ($dw cells) floats beside his head, deco2 beside his arms
+G="$(fg '#d77757')$(bg '#16161e')"; GL="$(fg '#d77757')$(bg '#5a5f7a')"   # sunglasses: dark lower half of the eye row
+SHADES=" $O▐$G▀▀▀▀▀$R$O▌$R "; SHINE=" $O▐$G▀$GL▀$G▀▀▀$R$O▌$R "
 FEET="$O  ▘▘ ▝▝  $R"; STEP="$O  ▝▝ ▘▘  $R"; TUCK="$O   ▝▘▝▘  $R"
 c1=$EYES; c2=$ARMS; c3=$FEET; lbl=""
 TRACK=14; [ "$BUDPOS" = side ] && TRACK=6; x=0; mv=0     # he walks along a track: 14 cells on top, 6 beside
@@ -1621,21 +1623,28 @@ walk() {   # walk $1: ping-pong across the track, legs alternating
 hop() { c3=$TUCK; c1=$EYES; }                            # feet tucked: mid-jump
 dance() { x=$(( TRACK / 2 + (t % 4 == 1) - (t % 4 == 3) )); c3=$STEP   # shuffle side to side, arms swapping
   if [ $((t % 2)) = 0 ]; then c1=$LUP1; c2=$LUP2; else c1=$RUP1; c2=$RUP2; c3=$FEET; fi; }
+cool() {   # sunglasses on, cigarette in hand, smoke curling up
+  c1=$SHADES; [ $((t % 5)) = 2 ] && c1=$SHINE             # a glint off the lenses
+  local ember='#ff6a3d'; [ $((t % 4)) = 0 ] && ember='#ffd166'   # glows on each drag
+  deco2="$(fg '#e8e8e8')━$(fg "$ember")▪$R"
+  set -- " ~   " "  ~  " "  °~ " " ˚  ~"; shift $((t % 4)); deco="$(fg "$MUTED")$1$R"; dw=5
+}
 jacks() { if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UP2; c3=$TUCK; fi; }   # jumping jacks
 wave() { [ $((t % 2)) = 0 ] && { c1=$RUP1; c2=$RUP2; }; [ $((t % 4)) = 0 ] && c2=$BLUSH; }
-idle() {   # a different routine every 30s: stroll, dance, jumping jacks, wave, or just looking around; naps after 5 quiet minutes
+idle() {   # a different routine every 30s: stroll, dance, jumping jacks, wave, smoking in shades, or just looking around; naps after 5 quiet minutes
   if [ "$since" -ge 300 ] && [ "$since" != 999 ]; then
-    c1=$BLINK; set -- "ᶻ" "z" "Z"; shift $((t % 3)); deco="$(fg "$MUTED")$1$R"   # z… Z… floating up
+    c1=$BLINK; set -- "ᶻ" "z" "Z"; shift $((t % 3)); deco=" $(fg "$MUTED")$1$R"   # z… Z… floating up
     [ $((t % 4)) = 0 ] && c3=$TUCK                        # little snore-wiggle
     return
   fi
   case $((t % 11)) in 3) c1=$LOOKL ;; 4) c1=$LOOKR ;; 7) c1=$BLINK ;; esac
   [ $((t % 30)) -ge 20 ] && return                         # 10s rest between routines
-  case $(( (t / 30 * 7 + ${#SID}) % 5 )) in                # *7 shuffles the order a little
+  case $(( (t / 30 * 7 + ${#SID}) % 6 )) in                # *7 shuffles the order a little
     0) walk $((t % 30)) ;;
     1) dance ;;
     2) [ $((t % 6)) -lt 4 ] && jacks ;;
     3) wave ;;
+    4) cool ;;
     *) [ $((t % 13)) = 9 ] && { hop; c2=$BLUSH; } ;;
   esac
 }
@@ -1651,7 +1660,7 @@ case "$CSTATE" in
            lbl="$(fg "$YELLOW")$B◆ needs you$R" ;;
   done)    if [ "$since" -lt 8 ]; then                     # victory jumps
              if [ $((t % 2)) = 0 ]; then c1=$UP1; c2=$UPBLUSH; c3=$TUCK; else c1=$BLINK; c2=$BLUSH; fi   # jump, then a happy squint
-             deco="$PINK♥$R"
+             deco=" $PINK♥$R"
            else idle; fi
            lbl="$(fg "$GREEN")✓ done$R" ;;
   *)       idle ;;
@@ -1661,13 +1670,14 @@ L=$(printf '%*s' "$x" ''); Rp=$(printf '%*s' $((TRACK - x)) ''); LF=$L; RF=$Rp  
 D="$(fg "$MUTED")∙$R"                                     # dust kicked up behind him
 [ $mv = 1 ] && [ $x -gt 0 ] && LF="${L% }$D"
 [ $mv = -1 ] && [ $x -lt $TRACK ] && RF="$D${Rp% }"
-H=$Rp; [ -n "$deco" ] && [ $((TRACK - x)) -ge 2 ] && H=" $deco${Rp:2}"   # ♥ / z beside his head
+H=$Rp; [ -n "$deco" ] && [ $((TRACK - x)) -ge $dw ] && H="$deco${Rp:dw}"   # ♥ / z / smoke beside his head
+A=$Rp; [ -n "$deco2" ] && [ $((TRACK - x)) -ge 2 ] && A="$deco2${Rp:2}"   # cigarette in his hand
 if [ "$BUDPOS" = side ]; then
   l3="$lbl"; [ -n "$lim" ] && l3="$l3${l3:+  $(fg "$SURFACE2")│$R  }$lim"
-  printf '%s  %s\n%s  %s\n%s  %s' "$R$L$c1$H" "$l1" "$R$L$c2$Rp" "$l2" "$R$LF$c3$RF" "$l3"
+  printf '%s  %s\n%s  %s\n%s  %s' "$R$L$c1$H" "$l1" "$R$L$c2$A" "$l2" "$R$LF$c3$RF" "$l3"
 else   # top: Clawd walks on the status line, his mood beside him
   [ -n "$lim" ] && l2="$l2  $(fg "$SURFACE2")│$R  $lim"
-  printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$H" "$R $L$c2$Rp  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
+  printf '%s\n%s\n%s\n%s\n%s' "$R $L$c1$H" "$R $L$c2$A  $lbl" "$R $LF$c3$RF" "$l1" "$l2"
 fi
 EOF
   chmod +x "$STATUSLINE"
